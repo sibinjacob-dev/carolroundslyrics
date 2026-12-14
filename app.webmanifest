@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Christmas Carol Rounds",
+  "short_name": "Carol Rounds",
+  "description": "House visit lyrics in Malayalam and Manglish for Thuruthicadu Mar Thoma Church.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffcfc",
+  "theme_color": "#a51d35",
+  "icons": [
+    {
+      "src": "img/carol-rounds-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/carol-rounds-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

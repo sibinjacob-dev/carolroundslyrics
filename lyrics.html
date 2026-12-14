@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Arima:wght@100..700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="scripts/app.js?v=3"></script>
-  <link rel="stylesheet" href="styles/mainpage.css?v=5.2.6">
+  <link rel="stylesheet" href="styles/mainpage.css?v=5.2.10">
 </head>
 <body class="lyrics-page">
   <div class="christmas-backdrop" aria-hidden="true">
@@ -100,8 +100,14 @@
         </div>
       </div>
       <div class="reading-controls" aria-label="Reading controls">
-        <button type="button" id="font-down" aria-label="Decrease text size">A−</button>
-        <button type="button" id="font-up" aria-label="Increase text size">A+</button>
+        <details class="font-size-tool" id="font-size-tool">
+          <summary aria-label="Text size" title="Text size">Aa</summary>
+          <div class="font-size-panel" role="group" aria-label="Adjust text size">
+            <button type="button" id="font-down" aria-label="Decrease text size">−</button>
+            <button type="button" id="font-reset" title="Reset text size to 100%"><span class="sr-only">Reset text size to 100%. Current size </span><span id="font-size-value" aria-live="polite">100%</span></button>
+            <button type="button" id="font-up" aria-label="Increase text size">+</button>
+          </div>
+        </details>
         <button type="button" class="icon-control" id="auto-scroll" aria-pressed="false" aria-controls="scroll-speed-overlay" aria-label="Auto-scroll" title="Auto-scroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></button>
         <button type="button" class="icon-control" id="fullscreen-toggle" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v4m10-4h4v4M5 15v4h4m10-4v4h-4"/></svg></button>
         <button class="theme-toggle icon-control" type="button" data-theme-toggle aria-label="Night mode" title="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-night"></use></svg></button>
@@ -143,7 +149,7 @@
     <p class="footer-version">v 4.0.0</p>
   </footer>
   <script src="scripts/song-data.js" defer></script>
-  <script src="scripts/lyrics.js?v=6" defer></script>
+  <script src="scripts/lyrics.js?v=7" defer></script>
   <script src="scripts/christmas.js?v=5" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
-const CACHE_NAME = 'carol-lyrics-shell-v36';
+const CACHE_NAME = 'carol-lyrics-shell-v40';
 const APP_SHELL = [
-  './', './index.html', './lyrics.html', './styles/mainpage.css?v=5.2.6',
-  './scripts/index.js?v=3', './scripts/lyrics.js?v=6', './scripts/song-data.js', './scripts/app.js?v=3',
+  './', './index.html', './lyrics.html', './styles/mainpage.css?v=5.2.10',
+  './scripts/index.js?v=3', './scripts/lyrics.js?v=7', './scripts/song-data.js', './scripts/app.js?v=3',
   './scripts/christmas.js?v=5'
 ];
 

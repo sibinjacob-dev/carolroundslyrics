@@ -10,6 +10,9 @@
   const songLanguages = document.querySelector('#song-languages');
   const fontDown = document.querySelector('#font-down');
   const fontUp = document.querySelector('#font-up');
+  const fontReset = document.querySelector('#font-reset');
+  const fontValue = document.querySelector('#font-size-value');
+  const fontTool = document.querySelector('#font-size-tool');
   const keepAwake = document.querySelector('#keep-awake');
   const fullscreenToggle = document.querySelector('#fullscreen-toggle');
   const fullscreenExit = document.querySelector('#fullscreen-exit');
@@ -90,18 +93,31 @@
     try { localStorage.setItem('lyrics-font-scale', fontScale); } catch { /* Storage is optional. */ }
     fontDown.disabled = fontScale <= 0.85;
     fontUp.disabled = fontScale >= 1.35;
+    if (fontValue) fontValue.textContent = `${Math.round(fontScale * 100)}%`;
   };
 
   if (fontDown && fontUp) {
     try { fontScale = Number(localStorage.getItem('lyrics-font-scale')) || 1; } catch { /* Storage is optional. */ }
-    const changeFontScale = (amount) => {
-      fontScale += amount;
+    const changeFontScale = (size) => {
+      fontScale = size;
       applyFontScale();
-      showStatus(`Text size ${Math.round(fontScale * 100)}%`);
+      if (!fontTool?.open) showStatus(`Text size ${Math.round(fontScale * 100)}%`);
     };
-    fontDown.addEventListener('click', () => changeFontScale(-0.1));
-    fontUp.addEventListener('click', () => changeFontScale(0.1));
+    fontDown.addEventListener('click', () => changeFontScale(fontScale - 0.1));
+    fontUp.addEventListener('click', () => changeFontScale(fontScale + 0.1));
+    fontReset?.addEventListener('click', () => changeFontScale(1));
     applyFontScale();
+  }
+
+  if (fontTool) {
+    document.addEventListener('click', (event) => {
+      if (fontTool.open && !fontTool.contains(event.target)) fontTool.open = false;
+    });
+    fontTool.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !fontTool.open) return;
+      fontTool.open = false;
+      fontTool.querySelector('summary').focus();
+    });
   }
 
   const setWakeLock = async () => {

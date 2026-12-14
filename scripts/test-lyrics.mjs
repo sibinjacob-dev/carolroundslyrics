@@ -59,6 +59,8 @@ function render(search) {
     '[data-theme-toggle]': new MockNode('button'),
     '#font-down': new MockNode('button'),
     '#font-up': new MockNode('button'),
+    '#font-reset': new MockNode('button'),
+    '#font-size-value': new MockNode('span'),
     '#auto-scroll': new MockNode('button'),
     '#keep-awake': new MockNode('button'),
     '#reader-status': new MockNode('p'),
@@ -156,6 +158,11 @@ assert.match(malayalam.elements['#lyric-view'].className, /arima-Malayalam/);
 assert.match(malayalam.document.documentElement.className, /night-theme/);
 assert.equal(malayalam.elements['[data-theme-toggle]'].attributes['aria-pressed'], 'true');
 assert.equal(malayalam.elements['#lyric-view'].style['--lyric-scale'], 1.1);
+assert.equal(malayalam.elements['#font-size-value'].textContent, '110%');
+malayalam.elements['#font-reset'].listeners.click();
+assert.equal(malayalam.elements['#font-size-value'].textContent, '100%');
+assert.equal(malayalam.elements['#lyric-view'].style['--lyric-scale'], 1);
+assert.equal(preferences.get('lyrics-font-scale'), 1);
 assert.equal(malayalam.elements['#song-language-en'].href, 'lyrics.html?lang=en&song=aadi-aadi-paduvaan');
 assert.equal(malayalam.elements['#song-language-ml'].attributes['aria-current'], 'page');
 assert.match(malayalam.elements['#previous-song'].href, /lyrics\.html\?lang=ml&song=/);

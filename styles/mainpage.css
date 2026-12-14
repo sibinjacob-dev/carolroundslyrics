@@ -227,13 +227,13 @@ a {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 4px;
+    gap: 6px;
     margin: 2px 0 4px;
     padding: 4px 0;
     background: var(--page-background);
 }
 
-.back-link, .song-nav button {
+.back-link, .song-nav button, .font-size-tool summary {
     display:inline-flex;
     align-items: center;
     justify-content: center;
@@ -250,7 +250,7 @@ a {
     text-decoration: none;
 }
 
-.reading-controls { display:flex; flex:1 1 auto; flex-wrap:wrap; justify-content:flex-end; gap:4px; }
+.reading-controls { display:flex; flex:1 1 auto; flex-wrap:wrap; gap:4px; }
 .song-nav .back-link { flex:none; }
 .reader-status {
     position:absolute;
@@ -273,6 +273,26 @@ a {
 }
 .reader-status.is-visible { opacity:1; }
 .song-nav button { cursor:pointer; }
+.font-size-tool { position:relative; }
+.font-size-tool summary { cursor:pointer; list-style:none; }
+.font-size-tool summary::-webkit-details-marker { display:none; }
+.font-size-tool[open] summary, .font-size-tool summary:hover { background:var(--primary-soft); }
+.font-size-panel {
+    position:absolute;
+    z-index:1;
+    top:calc(100% + 4px);
+    left:0;
+    display:flex;
+    gap:2px;
+    padding:3px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:var(--surface);
+}
+.font-size-panel #font-reset {
+    min-width:56px;
+    font-variant-numeric:tabular-nums;
+}
 .icon-control { width:44px; }
 .icon-control svg, .reader-speed svg, .song-switch svg, .fullscreen-exit svg {
     width:18px;
@@ -551,7 +571,21 @@ a {
 }
 
 @media (max-width: 600px) {
+    .song-nav {
+        --reader-tool-width: clamp(32px, calc((100vw - 56px) / 8), 44px);
+    }
+
+    .reader-leading { gap:clamp(8px, 2.5vw, 10px); }
     .reading-controls { flex:1 1 0; min-width:0; }
+
+    .song-nav .back-link,
+    .reading-controls > button,
+    .font-size-tool summary,
+    .reader-languages a {
+        width:var(--reader-tool-width);
+        min-width:var(--reader-tool-width);
+        padding-inline:3px;
+    }
 
     .christmas-particle {
         width: calc(var(--size) * .85);

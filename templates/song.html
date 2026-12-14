@@ -1,25 +1,40 @@
     <nav class="song-nav" aria-label="Song navigation">
-      <a href="index.html" class="back-link icon-control" id="home-link" aria-label="All songs" title="All songs"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>All songs</span></a>
+      <div class="reader-leading">
+        <a href="index.html" class="back-link icon-control" id="home-link" aria-label="All songs" title="All songs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a>
+        <div class="reader-languages" id="song-languages" role="group" aria-label="Lyrics language" hidden>
+          <a id="song-language-ml" lang="ml" class="arima-Malayalam" aria-label="മലയാളം" title="Malayalam">മല</a>
+          <a id="song-language-en" lang="en" aria-label="Manglish" title="Manglish">Mal</a>
+        </div>
+      </div>
       <div class="reading-controls" aria-label="Reading controls">
         <button type="button" id="font-down" aria-label="Decrease text size">A−</button>
         <button type="button" id="font-up" aria-label="Increase text size">A+</button>
-        <button type="button" class="icon-control" id="keep-awake" aria-pressed="false" aria-label="Keep screen awake" title="Keep screen awake"><i class="fas fa-sun" aria-hidden="true"></i><span>Stay awake</span></button>
-        <button type="button" class="icon-control" id="fullscreen-toggle" aria-pressed="false" aria-label="Full screen" title="Full screen"><i class="fas fa-expand" aria-hidden="true"></i><span>Full screen</span></button>
+        <button type="button" class="icon-control" id="auto-scroll" aria-pressed="false" aria-controls="scroll-speed-overlay" aria-label="Auto-scroll" title="Auto-scroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></button>
+        <button type="button" class="icon-control" id="fullscreen-toggle" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v4m10-4h4v4M5 15v4h4m10-4v4h-4"/></svg></button>
+        <button class="theme-toggle icon-control" type="button" data-theme-toggle aria-label="Night mode" title="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-night"></use></svg></button>
+        <button type="button" class="icon-control" id="keep-awake" aria-label="Keep screen awake" title="Keep screen awake" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-3-10 2 2 4-4"/></svg></button>
       </div>
+      <p class="reader-status" id="reader-status" role="status" aria-atomic="true"></p>
     </nav>
 
     <main class="lyricview" id="lyric-view" aria-live="polite">
       <p class="song-number" id="song-number" hidden><span>Song</span><strong></strong></p>
       <h1 id="song-title">Loading lyrics…</h1>
+      <div class="lyric-separator" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#christmas-star"></use></svg></div>
       <div class="lyrics-content" id="lyrics-content"></div>
       <p class="lyrics-message" id="lyrics-message">Please wait.</p>
     </main>
 
     <nav class="song-switcher" aria-label="Change song">
-      <a id="previous-song" class="song-switch" hidden><i class="fas fa-chevron-left" aria-hidden="true"></i><span>Previous</span></a>
-      <a id="next-song" class="song-switch song-switch-next" hidden><span>Next</span><i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+      <a id="previous-song" class="song-switch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Previous</a>
+      <a id="next-song" class="song-switch song-switch-next" hidden>Next song<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     </nav>
-    <button type="button" class="fullscreen-exit" id="fullscreen-exit" hidden><i class="fas fa-compress" aria-hidden="true"></i><span>Exit full screen</span></button>
+    <label class="reader-speed" id="scroll-speed-overlay" for="scroll-speed" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 16l4-5M6 17h12"/></svg>
+      <span class="sr-only">Auto-scroll speed</span>
+      <input type="range" id="scroll-speed" min="12" max="90" step="6" value="36">
+    </label>
+    <button type="button" class="fullscreen-exit" id="fullscreen-exit" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h4V5m10 4h-4V5m-6 14v-4H5m10 4v-4h4"/></svg><span>Exit full screen</span></button>
 
     <noscript>
       <p class="lyrics-error">JavaScript is required to load the selected lyrics.</p>

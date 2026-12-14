@@ -1,8 +1,8 @@
-const CACHE_NAME = 'carol-lyrics-shell-v19';
+const CACHE_NAME = 'carol-lyrics-shell-v35';
 const APP_SHELL = [
-  './', './index.html', './lyrics.html', './styles/mainpage.css?v=4.9.6',
-  './scripts/index.js?v=3', './scripts/lyrics.js', './scripts/song-data.js', './scripts/app.js',
-  './scripts/christmas.js?v=4'
+  './', './index.html', './lyrics.html', './styles/mainpage.css?v=5.2.6',
+  './scripts/index.js?v=3', './scripts/lyrics.js?v=6', './scripts/song-data.js', './scripts/app.js?v=2',
+  './scripts/christmas.js?v=5'
 ];
 
 const isSameOrigin = (request) => new URL(request.url).origin === self.location.origin;

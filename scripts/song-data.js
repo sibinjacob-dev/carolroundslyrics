@@ -409,7 +409,7 @@ window.CAROL_SONG_DATA = {
       {
         "slug": "paadathepoyaalpora",
         "title": "Paadathe Poyaal Poraa",
-        "listLabel": "Paadathe Poyaala Poraa",
+        "listLabel": "Paadathe Poyaal Poraa",
         "order": 9,
         "lines": [
           "Paadathe Poyaal Poraa",

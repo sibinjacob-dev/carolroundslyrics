@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const checkOnly = process.argv.includes('--check');
+const siteUrl = 'https://sibin-jacob.github.io/carolroundslyrics/';
+const socialImage = new URL('img/carol-rounds-preview.png?v=3', siteUrl).href;
 
 const readProjectFile = (relativePath) => readFile(path.join(projectRoot, relativePath), 'utf8');
 const escapeHtml = (value) => String(value)
@@ -73,6 +75,9 @@ const generatedFiles = [];
 const page = (content, values) => render(baseTemplate, {
   ...values,
   content,
+  socialImage,
+  socialTitle: values.socialTitle ?? values.pageTitle,
+  socialPageUrl: values.isHome ? `  <meta property="og:url" content="${siteUrl}">\n` : '',
   favicon: `data:image/svg+xml,${encodeURIComponent(logoSource.trim())}`,
   footer: footerTemplate.trimEnd(),
   pageScripts: values.pageScripts ?? ''
@@ -91,11 +96,11 @@ generatedFiles.push({
   outputPath: 'lyrics.html',
   content: page(songTemplate, {
     htmlLang: 'en',
-    description: 'Carol Rounds song lyrics',
-    pageTitle: 'Carol Rounds Lyrics',
+    description: 'Song lyrics for Thuruthicadu Mar Thoma Church Christmas carol rounds house visits.',
+    pageTitle: 'House Visit Lyrics · Christmas Carol Rounds',
     root: '',
     bodyClass: 'lyrics-page',
-    pageScripts: '  <script src="scripts/song-data.js" defer></script>\n  <script src="scripts/lyrics.js" defer></script>'
+    pageScripts: '  <script src="scripts/song-data.js" defer></script>\n  <script src="scripts/lyrics.js?v=6" defer></script>'
   })
 });
 
@@ -124,18 +129,17 @@ const englishCollection = collectionsByLanguage.en;
 const indexContent = render(indexTemplate, {
   headerLogo: logoSource.trim().replace('<svg ', '<svg class="brand-mark" width="42" height="42" aria-hidden="true" focusable="false" '),
   malayalamChurchName: escapeHtml(malayalamCollection.churchName),
-  malayalamCollectionTitle: escapeHtml(malayalamCollection.collectionTitle),
   malayalamSongItems: songItemsFor('ml'),
   englishChurchName: escapeHtml(englishCollection.churchName),
-  englishCollectionTitle: escapeHtml(englishCollection.collectionTitle),
   englishSongItems: songItemsFor('en')
 });
 generatedFiles.push({
   outputPath: 'index.html',
   content: page(indexContent, {
     htmlLang: 'en',
-    description: 'Malayalam and Manglish Carol Rounds songs from Thuruthicadu Mar Thoma Church',
-    pageTitle: 'Carol Rounds Songs - Thuruthicadu Mar Thoma Church',
+    description: 'Malayalam and Manglish lyrics for Thuruthicadu Mar Thoma Church Christmas carol rounds house visits.',
+    pageTitle: 'Christmas Carol Rounds · Thuruthicadu Mar Thoma Church',
+    isHome: true,
     root: '',
     bodyClass: 'song-index-page',
     pageScripts: '  <script src="scripts/index.js?v=3" defer></script>'

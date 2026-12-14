@@ -7,13 +7,82 @@
   const homeLink = document.querySelector('#home-link');
   const previousSong = document.querySelector('#previous-song');
   const nextSong = document.querySelector('#next-song');
+  const songLanguages = document.querySelector('#song-languages');
   const fontDown = document.querySelector('#font-down');
   const fontUp = document.querySelector('#font-up');
   const keepAwake = document.querySelector('#keep-awake');
   const fullscreenToggle = document.querySelector('#fullscreen-toggle');
   const fullscreenExit = document.querySelector('#fullscreen-exit');
+  const autoScroll = document.querySelector('#auto-scroll');
+  const scrollSpeed = document.querySelector('#scroll-speed');
+  const speedOverlay = document.querySelector('#scroll-speed-overlay');
+  const status = document.querySelector('#reader-status');
   let wakeLock = null;
   let fontScale = 1;
+  let statusTimer;
+
+  const showStatus = (message) => {
+    if (!status) return;
+    window.clearTimeout(statusTimer);
+    status.textContent = message;
+    status.classList.toggle('is-visible', true);
+    statusTimer = window.setTimeout(() => status.classList.toggle('is-visible', false), 2000);
+  };
+
+  if (status) {
+    document.addEventListener('click', (event) => {
+      const theme = event.target.closest('[data-theme-toggle]');
+      if (theme) showStatus(theme.getAttribute('aria-pressed') === 'true' ? 'Night mode on' : 'Night mode off');
+    });
+  }
+
+  if (autoScroll && scrollSpeed) {
+    let frame = null;
+    let lastTime;
+    let remainingPixels = 0;
+
+    const stopScroll = () => {
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      frame = null;
+      lastTime = undefined;
+      remainingPixels = 0;
+      autoScroll.setAttribute('aria-pressed', 'false');
+      if (speedOverlay) speedOverlay.hidden = true;
+    };
+
+    const scrollFrame = (time) => {
+      const remainingHeight = lyricView.getBoundingClientRect().bottom - window.innerHeight;
+      if (remainingHeight < 1) {
+        stopScroll();
+        return;
+      }
+      if (lastTime !== undefined) {
+        remainingPixels += Math.min(time - lastTime, 50) * Number(scrollSpeed.value) / 1000;
+        const pixels = Math.min(Math.floor(remainingPixels), Math.ceil(remainingHeight));
+        if (pixels > 0) {
+          window.scrollBy({ top: pixels, behavior: 'instant' });
+          remainingPixels -= pixels;
+        }
+      }
+      lastTime = time;
+      frame = window.requestAnimationFrame(scrollFrame);
+    };
+
+    autoScroll.addEventListener('click', () => {
+      if (frame !== null) {
+        stopScroll();
+        showStatus('Auto-scroll off');
+        return;
+      }
+      autoScroll.setAttribute('aria-pressed', 'true');
+      if (speedOverlay) speedOverlay.hidden = false;
+      showStatus('Auto-scroll on');
+      frame = window.requestAnimationFrame(scrollFrame);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopScroll();
+    });
+  }
 
   const applyFontScale = () => {
     fontScale = Math.min(1.35, Math.max(0.85, fontScale));
@@ -25,55 +94,65 @@
 
   if (fontDown && fontUp) {
     try { fontScale = Number(localStorage.getItem('lyrics-font-scale')) || 1; } catch { /* Storage is optional. */ }
-    fontDown.addEventListener('click', () => { fontScale -= 0.1; applyFontScale(); });
-    fontUp.addEventListener('click', () => { fontScale += 0.1; applyFontScale(); });
+    const changeFontScale = (amount) => {
+      fontScale += amount;
+      applyFontScale();
+      showStatus(`Text size ${Math.round(fontScale * 100)}%`);
+    };
+    fontDown.addEventListener('click', () => changeFontScale(-0.1));
+    fontUp.addEventListener('click', () => changeFontScale(0.1));
     applyFontScale();
   }
 
   const setWakeLock = async () => {
-    if (!('wakeLock' in navigator)) {
-      keepAwake.querySelector('span').textContent = 'Not supported';
-      keepAwake.disabled = true;
-      return;
-    }
+    keepAwake.disabled = true;
     try {
       wakeLock = await navigator.wakeLock.request('screen');
       keepAwake.setAttribute('aria-pressed', 'true');
-      keepAwake.classList.add('is-active');
-      keepAwake.querySelector('span').textContent = 'Awake';
+      keepAwake.title = 'Screen is staying awake';
+      showStatus('Keep screen awake on');
       wakeLock.addEventListener('release', () => {
         wakeLock = null;
         keepAwake.setAttribute('aria-pressed', 'false');
-        keepAwake.classList.remove('is-active');
-        keepAwake.querySelector('span').textContent = 'Stay awake';
+        keepAwake.title = 'Keep screen awake';
+        showStatus('Keep screen awake off');
       });
     } catch {
-      keepAwake.querySelector('span').textContent = 'Unavailable';
+      keepAwake.title = 'Screen wake lock unavailable';
+      showStatus('Couldn’t keep the screen awake');
+    } finally {
+      keepAwake.disabled = false;
     }
   };
-  if (keepAwake) keepAwake.addEventListener('click', () => wakeLock ? wakeLock.release() : setWakeLock());
+  if (keepAwake) {
+    if (!navigator.wakeLock) {
+      keepAwake.title = 'Screen wake lock unavailable';
+      keepAwake.addEventListener('click', () => showStatus('Screen wake lock is unavailable here'));
+    } else {
+      keepAwake.addEventListener('click', () => wakeLock ? wakeLock.release() : setWakeLock());
+    }
+  }
 
   const syncFullscreenState = () => {
     const active = Boolean(document.fullscreenElement);
     document.body.classList.toggle('reader-fullscreen', active);
     if (fullscreenToggle) {
       fullscreenToggle.setAttribute('aria-pressed', String(active));
-      fullscreenToggle.querySelector('span').textContent = active ? 'Full screen' : 'Full screen';
     }
     if (fullscreenExit) fullscreenExit.hidden = !active;
+    showStatus(active ? 'Fullscreen on' : 'Fullscreen off');
   };
 
   const enterFullscreen = async () => {
     if (!document.documentElement.requestFullscreen) {
-      fullscreenToggle.querySelector('span').textContent = 'Not supported';
-      fullscreenToggle.disabled = true;
+      showStatus('Fullscreen is unavailable here');
       return;
     }
     try {
       await document.documentElement.requestFullscreen();
       if (screen.orientation?.lock) await screen.orientation.lock('portrait').catch(() => {});
     } catch {
-      // Some browsers only permit fullscreen in certain embedded contexts.
+      showStatus('Couldn’t enter fullscreen');
     }
   };
 
@@ -157,8 +236,8 @@
       }
 
       document.documentElement.lang = collection.htmlLang;
-      document.body.className = `lyrics-page ${language === 'ml' ? 'malayalam-page' : 'manglish-page'}`;
-      document.title = song.title;
+      document.body.classList.add(language === 'ml' ? 'malayalam-page' : 'manglish-page');
+      document.title = `${song.title} · Christmas Carol Rounds`;
       document.querySelector('meta[name="description"]').content = `${song.title} lyrics`;
       lyricView.classList.toggle('arima-Malayalam', language === 'ml');
       titleElement.textContent = song.title;
@@ -178,6 +257,16 @@
       };
       setSongLink(previousSong, listedSongs[position - 1]);
       setSongLink(nextSong, listedSongs[position + 1]);
+      const alternateLanguage = language === 'ml' ? 'en' : 'ml';
+      const alternateSong = window.CAROL_SONG_DATA[alternateLanguage]?.songs.find((entry) => entry.slug === slug);
+      if (songLanguages && alternateSong) {
+        for (const songLanguage of ['ml', 'en']) {
+          const link = document.querySelector('#song-language-' + songLanguage);
+          link.href = `lyrics.html?lang=${songLanguage}&song=${encodeURIComponent(slug)}`;
+          link.setAttribute('aria-current', songLanguage === language ? 'page' : 'false');
+        }
+        songLanguages.hidden = false;
+      }
     } catch (error) {
       console.error(error);
       showError('The lyrics could not be loaded. Please refresh the page or return home.');

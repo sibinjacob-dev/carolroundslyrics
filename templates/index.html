@@ -1,22 +1,25 @@
     <header class="brand-header">
-      {{headerLogo}}
-      <div>
-        <h1 class="brand-name">
-          <span class="arima-Malayalam" lang="ml" data-language-title="ml">{{malayalamChurchName}}</span>
-          <span lang="en" data-language-title="en" hidden>{{englishChurchName}}</span>
-        </h1>
-        <p class="brand-subtitle">
-          <span class="arima-Malayalam" id="song-list-title-ml" lang="ml" data-language-title="ml">{{malayalamCollectionTitle}}</span>
-          <span id="song-list-title-en" lang="en" data-language-title="en" hidden>{{englishCollectionTitle}}</span>
-        </p>
+      <div class="brand-row">
+        {{headerLogo}}
+        <div>
+          <h1 class="brand-name">
+            <span class="arima-Malayalam" lang="ml" data-language-title="ml">{{malayalamChurchName}}</span>
+            <span lang="en" data-language-title="en" hidden>{{englishChurchName}}</span>
+          </h1>
+          <p class="brand-subtitle">
+            <span class="arima-Malayalam" id="song-list-title-ml" lang="ml" data-language-title="ml">ക്രിസ്മസ് കരോൾ റൗണ്ട്സ്</span>
+            <span id="song-list-title-en" lang="en" data-language-title="en" hidden>Christmas Carol Rounds</span>
+          </p>
+        </div>
+        <span class="brand-season">2026</span>
+        <button class="theme-toggle icon-control" type="button" data-theme-toggle aria-label="Night mode" title="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-night"></use></svg></button>
       </div>
-      <span class="brand-season">2026</span>
-    </header>
 
-    <nav class="nav nav-pills nav-justified langHead" aria-label="Lyrics language">
-      <a class="nav-item nav-link active" href="index.html?lang=ml" data-language-tab="ml" aria-controls="songs-ml">മലയാളം</a>
-      <a class="nav-item nav-link" href="index.html?lang=en" data-language-tab="en" aria-controls="songs-en">Manglish</a>
-    </nav>
+      <nav class="nav nav-pills nav-justified langHead" aria-label="Lyrics language">
+        <a class="nav-item nav-link active" href="index.html?lang=ml" data-language-tab="ml" aria-controls="songs-ml">മലയാളം</a>
+        <a class="nav-item nav-link" href="index.html?lang=en" data-language-tab="en" aria-controls="songs-en">Manglish</a>
+      </nav>
+    </header>
 
     <main class="songlistmain">
       <section class="songlistMalayalam arima-Malayalam" id="songs-ml" data-language-panel="ml" aria-labelledby="song-list-title-ml">

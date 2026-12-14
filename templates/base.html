@@ -7,6 +7,7 @@
   <meta name="google" content="notranslate">
   <meta name="description" content="{{description}}">
   <title>{{pageTitle}}</title>
+  <link rel="icon" type="image/svg+xml" href="{{favicon}}">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CF198MN6LZ"></script>
   <script>
@@ -20,14 +21,55 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Arima:wght@100..700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="{{root}}styles/mainpage.css?v=4.6.0">
+  <link rel="stylesheet" href="{{root}}styles/mainpage.css?v=4.9.6">
 </head>
 <body class="{{bodyClass}}">
+  <div class="christmas-backdrop" aria-hidden="true">
+    <svg class="christmas-symbols" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <symbol id="christmas-snowball" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7" fill="currentColor"/>
+      </symbol>
+      <symbol id="christmas-snowflake" viewBox="0 0 24 24">
+        <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4m10-14-1 4 4 1" fill="none" stroke="currentColor" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="christmas-gift" viewBox="0 0 24 24">
+        <path d="M5 11h14v10H5zM3 7h18v4H3z" fill="white" stroke="currentColor" stroke-linejoin="round"/>
+        <path d="M12 21V7m0 0H8a2.5 2.5 0 1 1 2.2-3.7L12 7Zm0 0h4a2.5 2.5 0 1 0-2.2-3.7L12 7Z" fill="none" stroke="currentColor" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="christmas-tree" viewBox="0 0 24 24">
+        <path d="M12 2 6 10h3l-5 7h16l-5-7h3L12 2Z" fill="white" stroke="currentColor" stroke-linejoin="round"/>
+        <path d="M12 17v5" stroke="currentColor" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="christmas-ornament" viewBox="0 0 24 24">
+        <path d="M10 6V3h4v3" fill="none" stroke="currentColor"/>
+        <circle cx="12" cy="14" r="7.5" fill="white" stroke="currentColor"/>
+        <path d="M5 12c4 3 10 3 14 0M6 17c4 2 8 2 12 0" fill="none" stroke="currentColor"/>
+      </symbol>
+      <symbol id="christmas-cane" viewBox="0 0 24 24">
+        <path d="M8 9a5 5 0 0 1 10 0v12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M8 9a5 5 0 0 1 10 0v12" fill="none" stroke="white" stroke-width="3" stroke-dasharray="2 3"/>
+      </symbol>
+      <symbol id="christmas-star" viewBox="0 0 24 24">
+        <path d="M12 2c.9 7.2 3.1 9.3 10 10-6.9.8-9.1 3-10 10-.9-7-3.1-9.2-10-10 6.9-.7 9.1-2.8 10-10Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="christmas-bell" viewBox="0 0 24 24">
+        <path d="M12 3v2m-2 14a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-linecap="round"/>
+        <path d="M12 5a5 5 0 0 0-5 5c0 4-1 6-3 8h16c-2-2-3-4-3-8a5 5 0 0 0-5-5Z" fill="white" stroke="currentColor" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="christmas-holly" viewBox="0 0 24 24">
+        <path d="M12 15C7 14 4 11 3 5l4 1 1-3 3 4 3 1-2 7Zm1 0c1-5 4-8 9-8l-1 4 2 2-4 1-1 3-5-2Z" fill="white" stroke="currentColor" stroke-linejoin="round"/>
+        <circle cx="10" cy="17" r="1.7" fill="currentColor"/>
+        <circle cx="14" cy="17" r="1.7" fill="currentColor"/>
+        <circle cx="12" cy="20" r="1.7" fill="currentColor"/>
+      </symbol>
+    </svg>
+  </div>
   <div class="container-fluid site-shell">
 {{content}}
   </div>
 {{footer}}
 {{pageScripts}}
+  <script src="{{root}}scripts/christmas.js?v=4" defer></script>
   <script src="{{root}}scripts/app.js" defer></script>
 </body>
 </html>

@@ -23,13 +23,14 @@ function render(template, values) {
   });
 }
 
-const [baseTemplate, songTemplate, indexTemplate, footerTemplate, englishSource, malayalamSource] = await Promise.all([
+const [baseTemplate, songTemplate, indexTemplate, footerTemplate, englishSource, malayalamSource, logoSource] = await Promise.all([
   readProjectFile('templates/base.html'),
   readProjectFile('templates/song.html'),
   readProjectFile('templates/index.html'),
   readProjectFile('templates/footer.html'),
   readProjectFile('SongsEnglish/songs.json'),
-  readProjectFile('SongsMalayalam/songs.json')
+  readProjectFile('SongsMalayalam/songs.json'),
+  readProjectFile('img/carol-rounds.svg')
 ]);
 const collections = [JSON.parse(englishSource), JSON.parse(malayalamSource)];
 const songs = collections.flatMap((collection) => collection.songs.map((song) => ({
@@ -72,6 +73,7 @@ const generatedFiles = [];
 const page = (content, values) => render(baseTemplate, {
   ...values,
   content,
+  favicon: `data:image/svg+xml,${encodeURIComponent(logoSource.trim())}`,
   footer: footerTemplate.trimEnd(),
   pageScripts: values.pageScripts ?? ''
 });
@@ -98,12 +100,18 @@ generatedFiles.push({
 });
 
 const songItemsFor = (language) => {
+  const alternateLanguage = language === 'ml' ? 'en' : 'ml';
+  const alternateSongs = new Map(songs
+    .filter((song) => song.language === alternateLanguage)
+    .map((song) => [song.slug, song]));
   const listedSongs = songs
     .filter((song) => song.language === language && song.order !== undefined)
     .sort((first, second) => first.order - second.order);
   return listedSongs.map((song) => {
     const href = `lyrics.html?lang=${encodeURIComponent(language)}&song=${encodeURIComponent(song.slug)}`;
-    return `          <li><a href="${escapeHtml(href)}">${escapeHtml(song.listLabel)}</a></li>`;
+    const alternate = alternateSongs.get(song.slug);
+    const searchTitles = [song.title, alternate?.title, alternate?.listLabel].filter(Boolean);
+    return `          <li data-search-titles="${escapeHtml([...new Set(searchTitles)].join(' '))}"><a href="${escapeHtml(href)}">${escapeHtml(song.listLabel)}</a></li>`;
   }).join('\n');
 };
 
@@ -114,6 +122,7 @@ const collectionsByLanguage = Object.fromEntries(collections.map((collection) =>
 const malayalamCollection = collectionsByLanguage.ml;
 const englishCollection = collectionsByLanguage.en;
 const indexContent = render(indexTemplate, {
+  headerLogo: logoSource.trim().replace('<svg ', '<svg class="brand-mark" width="42" height="42" aria-hidden="true" focusable="false" '),
   malayalamChurchName: escapeHtml(malayalamCollection.churchName),
   malayalamCollectionTitle: escapeHtml(malayalamCollection.collectionTitle),
   malayalamSongItems: songItemsFor('ml'),
@@ -129,7 +138,7 @@ generatedFiles.push({
     pageTitle: 'Carol Rounds Songs - Thuruthicadu Mar Thoma Church',
     root: '',
     bodyClass: 'song-index-page',
-    pageScripts: '  <script src="scripts/index.js" defer></script>'
+    pageScripts: '  <script src="scripts/index.js?v=3" defer></script>'
   })
 });
 

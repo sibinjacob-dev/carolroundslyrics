@@ -1,10 +1,16 @@
     <header class="brand-header">
-      <span class="brand-mark" aria-hidden="true"><i class="fas fa-music"></i></span>
+      {{headerLogo}}
       <div>
-        <p class="eyebrow">CAROL ROUNDS</p>
-        <p class="brand-name">Songbook</p>
+        <h1 class="brand-name">
+          <span class="arima-Malayalam" lang="ml" data-language-title="ml">{{malayalamChurchName}}</span>
+          <span lang="en" data-language-title="en" hidden>{{englishChurchName}}</span>
+        </h1>
+        <p class="brand-subtitle">
+          <span class="arima-Malayalam" id="song-list-title-ml" lang="ml" data-language-title="ml">{{malayalamCollectionTitle}}</span>
+          <span id="song-list-title-en" lang="en" data-language-title="en" hidden>{{englishCollectionTitle}}</span>
+        </p>
       </div>
-      <span class="brand-season">2025</span>
+      <span class="brand-season">2026</span>
     </header>
 
     <nav class="nav nav-pills nav-justified langHead" aria-label="Lyrics language">
@@ -14,9 +20,7 @@
 
     <main class="songlistmain">
       <section class="songlistMalayalam arima-Malayalam" id="songs-ml" data-language-panel="ml" aria-labelledby="song-list-title-ml">
-        <h1>{{malayalamChurchName}}</h1>
-        <h2 id="song-list-title-ml">{{malayalamCollectionTitle}}</h2>
-        <label class="song-search" for="song-search-ml"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search Malayalam songs</span><input id="song-search-ml" type="search" placeholder="Search songs" autocomplete="off" data-song-search="ml"></label>
+        <label class="song-search" for="song-search-ml"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search in Malayalam or Manglish</span><input id="song-search-ml" type="search" placeholder="Search in Malayalam or Manglish" autocomplete="off" data-song-search="ml"></label>
         <p class="song-count" data-song-count="ml"></p>
         <ol>
 {{malayalamSongItems}}
@@ -24,9 +28,7 @@
       </section>
 
       <section class="songlistMalayalam" id="songs-en" data-language-panel="en" aria-labelledby="song-list-title-en" hidden>
-        <h1>{{englishChurchName}}</h1>
-        <h2 id="song-list-title-en">{{englishCollectionTitle}}</h2>
-        <label class="song-search" for="song-search-en"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search Manglish songs</span><input id="song-search-en" type="search" placeholder="Search songs" autocomplete="off" data-song-search="en"></label>
+        <label class="song-search" for="song-search-en"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search in Malayalam or Manglish</span><input id="song-search-en" type="search" placeholder="Search in Malayalam or Manglish" autocomplete="off" data-song-search="en"></label>
         <p class="song-count" data-song-count="en"></p>
         <ol>
 {{englishSongItems}}

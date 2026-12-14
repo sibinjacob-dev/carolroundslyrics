@@ -1,7 +1,7 @@
-const CACHE_NAME = 'carol-lyrics-shell-v35';
+const CACHE_NAME = 'carol-lyrics-shell-v36';
 const APP_SHELL = [
   './', './index.html', './lyrics.html', './styles/mainpage.css?v=5.2.6',
-  './scripts/index.js?v=3', './scripts/lyrics.js?v=6', './scripts/song-data.js', './scripts/app.js?v=2',
+  './scripts/index.js?v=3', './scripts/lyrics.js?v=6', './scripts/song-data.js', './scripts/app.js?v=3',
   './scripts/christmas.js?v=5'
 ];
 
@@ -9,8 +9,10 @@ const isSameOrigin = (request) => new URL(request.url).origin === self.location.
 const isSongData = (request) => new URL(request.url).pathname.endsWith('/scripts/song-data.js');
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
-  self.skipWaiting();
+  const requests = APP_SHELL.map((path) => new Request(new URL(path, self.location.href), { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE_NAME)
+    .then((cache) => cache.addAll(requests))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

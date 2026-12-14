@@ -26,11 +26,44 @@
 
   if (!('serviceWorker' in navigator)) return;
 
+  const workers = navigator.serviceWorker;
+  let controller = workers.controller;
+  let refreshPending = false;
+  let registration;
+  let updateCheck;
+
+  const refreshIfVisible = () => {
+    if (!refreshPending || document.hidden) return;
+    refreshPending = false;
+    window.location.reload();
+  };
+
+  workers.addEventListener('controllerchange', () => {
+    const next = workers.controller;
+    if (controller && next && next !== controller) refreshPending = true;
+    controller = next;
+    refreshIfVisible();
+  });
+
+  const checkForUpdate = () => {
+    if (!registration || document.hidden || navigator.onLine === false || updateCheck) return;
+    updateCheck = registration.update().catch(() => {}).finally(() => { updateCheck = null; });
+  };
+
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
-      .then((registration) => registration.update().catch(() => {}))
+    workers.register('sw.js', { updateViaCache: 'none' })
+      .then((registeredWorker) => {
+        registration = registeredWorker;
+        checkForUpdate();
+      })
       .catch(() => {
         // The site continues normally if browser policy blocks offline storage.
       });
+  });
+  window.addEventListener('online', checkForUpdate);
+  window.addEventListener('pageshow', checkForUpdate);
+  document.addEventListener('visibilitychange', () => {
+    refreshIfVisible();
+    checkForUpdate();
   });
 })();

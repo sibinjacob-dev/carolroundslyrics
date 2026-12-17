@@ -209,4 +209,31 @@ for (const search of ['', '?lang=en&song=unknown', '?lang=ml&song=unknown']) {
   assert.match(missing.document.title, /404/);
 }
 
+const reader = render('?lang=en&song=kannumkannum');
+const view = reader.elements['#lyric-view'];
+view.contains = target => target === view;
+reader.document.elementFromPoint = () => null;
+const touch = clientX => ({ clientX, clientY: 50, target: view });
+const gesture = width => ({ touches: [touch(0), touch(width)] });
+const scale = () => view.style['--lyric-scale'];
+reader.elements['#font-reset'].listeners.click();
+view.listeners.touchstart({ touches: [touch(0)] });
+view.listeners.touchmove({ touches: [touch(50)], cancelable: true, preventDefault: assert.fail });
+assert.equal(scale(), 1);
+view.listeners.touchstart(gesture(100));
+view.listeners.touchmove(gesture(110));
+assert.equal(scale(), 1.1);
+assert.equal(preferences.get('lyrics-font-scale'), 1.1);
+view.listeners.touchmove(gesture(200));
+assert.equal(scale(), 1.35);
+view.listeners.touchmove(gesture(40));
+assert.equal(scale(), .85);
+view.listeners.touchend();
+view.listeners.touchmove(gesture(100));
+assert.equal(scale(), .85);
+view.listeners.touchstart(gesture(100));
+view.listeners.touchcancel();
+view.listeners.touchmove(gesture(200));
+assert.equal(scale(), .85);
+
 console.log('Verified bilingual lyrics, song navigation, saved reading preferences, and auto-scroll.');

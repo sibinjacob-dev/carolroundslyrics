@@ -125,7 +125,7 @@ generatedFiles.push({
     pageTitle: 'House Visit Lyrics · Christmas Carol Rounds',
     root: '',
     bodyClass: 'lyrics-page',
-    pageScripts: '  <script src="scripts/song-data.js" defer></script>\n  <script src="scripts/lyrics.js?v=13" defer></script>'
+    pageScripts: '  <script src="scripts/song-data.js" defer></script>\n  <script src="scripts/lyrics.js?v=14" defer></script>'
   })
 });
 

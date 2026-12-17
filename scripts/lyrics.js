@@ -107,6 +107,35 @@
     fontUp.addEventListener('click', () => changeFontScale(fontScale + 0.1));
     fontReset?.addEventListener('click', () => changeFontScale(1));
     applyFontScale();
+
+    const distance = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    let pinch = null;
+    const endPinch = () => { pinch = null; };
+    lyricView.addEventListener('touchstart', (event) => {
+      endPinch();
+      if (event.touches.length !== 2) return;
+      const [a, b] = event.touches;
+      if (!lyricView.contains(a.target) || !lyricView.contains(b.target)) return;
+      const start = distance(a, b);
+      if (!start) return;
+      if (event.cancelable) event.preventDefault();
+      const midpoint = document.elementFromPoint((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      pinch = { start, scale: fontScale, verse: midpoint?.closest('.lyrics-verse') };
+    }, { passive: false });
+    lyricView.addEventListener('touchmove', (event) => {
+      if (!pinch || event.touches.length !== 2) return;
+      if (event.cancelable) event.preventDefault();
+      const [a, b] = event.touches;
+      const steps = Math.round((distance(a, b) / pinch.start - 1) * 10);
+      const percent = Math.max(85, Math.min(135, Math.round(pinch.scale * 100) + steps * 10));
+      if (percent === Math.round(fontScale * 100)) return;
+      // Keep the verse under the fingers in view as earlier lines reflow.
+      const top = pinch.verse?.getBoundingClientRect().top;
+      changeFontScale(percent / 100);
+      if (pinch.verse) window.scrollBy(0, pinch.verse.getBoundingClientRect().top - top);
+    }, { passive: false });
+    lyricView.addEventListener('touchend', endPinch);
+    lyricView.addEventListener('touchcancel', endPinch);
   }
 
   if (fontTool) {

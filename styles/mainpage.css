@@ -457,6 +457,7 @@ a {
     padding: 0 clamp(10px, 3vw, 30px) 14px clamp(16px, 5vw, 44px);
 }
 .lyricview {
+    touch-action: pan-y;
     font-size: calc(clamp(1.05rem, 3vw, 1.3rem) * var(--lyric-scale, 1));
     line-height: 1.68;
 }

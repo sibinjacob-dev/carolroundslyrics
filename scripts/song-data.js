@@ -662,6 +662,28 @@ window.CAROL_SONG_DATA = {
         ]
       },
       {
+        "slug": "unarnnezhunnelkkaam-priya-koottare",
+        "title": "Unarnnezhunnelkkaam priya koottare",
+        "listLabel": "Unarnnezhunnelkkaam priya koottare",
+        "order": 22,
+        "lines": [
+          "Unarnnezhunnelkkaam priya koottare (2)",
+          "Yeshu jaathanaayi namukku vendi (2)",
+          "",
+          "Bethlehem enna nagariyathil (2)",
+          "Jaathanaayi Yeshu pulkkudathinkal (2)",
+          "",
+          "Doothaganam paadi moda geethangal (2)",
+          "Aattidayar kettu vaartha raathriyil (2)",
+          "",
+          "Koodi naanaa perum kuttiye kaanmaan (2)",
+          "Shishuvine kandu vandicheeduvaan (2)",
+          "",
+          "Loka rakshithaave Yeshu naayaka (2)",
+          "Ezhakale kaathu paalikkename (2)"
+        ]
+      },
+      {
         "slug": "yahoodhiyayille",
         "title": "Yahoodhiyaile Oru Graamaththil",
         "listLabel": "Yahoodhiyaayille Oru Graamaththil",
@@ -1310,6 +1332,28 @@ window.CAROL_SONG_DATA = {
           "(താ തിനന്തക തെയ്താരോ ... )",
           "",
           "ട്യൂൺ : താരക പെണ്ണാളേ സോങ്ങിന്റെ പാരഡി"
+        ]
+      },
+      {
+        "slug": "unarnnezhunnelkkaam-priya-koottare",
+        "title": "ഉണർന്നെഴുന്നേൽക്കാം പ്രിയ കൂട്ടരേ",
+        "listLabel": "ഉണർന്നെഴുന്നേൽക്കാം പ്രിയ കൂട്ടരേ",
+        "order": 22,
+        "lines": [
+          "ഉണർന്നെഴുന്നേൽക്കാം പ്രിയ കൂട്ടരേ (2)",
+          "യേശു ജാതനായി നമുക്ക് വേണ്ടി (2)",
+          "",
+          "ബത്‌ലഹേം എന്ന നഗരിയതിൽ (2)",
+          "ജാതനായി യേശു പുൽക്കുടതിങ്കൽ (2)",
+          "",
+          "ദൂതഗണം പാടി മോദ ഗീതങ്ങൾ (2)",
+          "ആട്ടിടയർ കേട്ടു വാർത്ത രാത്രിയിൽ (2)",
+          "",
+          "കൂടി നാനാ പേരും കുട്ടിയെ കാണ്മാൻ (2)",
+          "ശിശുവിനെ കണ്ടു വന്ദിച്ചീടുവാൻ (2)",
+          "",
+          "ലോക രക്ഷിതാവേ യേശു നായക (2)",
+          "ഏഴകളെ കാത്തു പാലിക്കേണമേ (2)"
         ]
       },
       {

@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Arima:wght@100..700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="scripts/app.js?v=3"></script>
-  <link rel="stylesheet" href="styles/mainpage.css?v=5.2.11">
+  <link rel="stylesheet" href="styles/mainpage.css?v=5.2.15">
 </head>
 <body class="lyrics-page">
   <div class="christmas-backdrop" aria-hidden="true">
@@ -127,6 +127,17 @@
       <p class="lyrics-message" id="lyrics-message">Please wait.</p>
     </main>
 
+    <section id="youtube-reference" aria-label="Song reference" hidden>
+      <span>
+        <strong>Song reference available</strong>
+        <span>Listen on YouTube to follow the tune and timing.</span>
+      </span>
+      <a class="reference-action" id="youtube-link" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      <iframe id="youtube-player" title="Song reference video" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </section>
+
     <nav class="song-switcher" aria-label="Change song">
       <a id="previous-song" class="song-switch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Previous</a>
       <a id="next-song" class="song-switch song-switch-next" hidden>Next song<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -152,7 +163,7 @@
     <p class="footer-version">v 4.0.0</p>
   </footer>
   <script src="scripts/song-data.js" defer></script>
-  <script src="scripts/lyrics.js?v=7" defer></script>
+  <script src="scripts/lyrics.js?v=11" defer></script>
   <script src="scripts/christmas.js?v=5" defer></script>
 </body>
 </html>

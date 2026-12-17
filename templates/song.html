@@ -31,6 +31,17 @@
       <p class="lyrics-message" id="lyrics-message">Please wait.</p>
     </main>
 
+    <section id="youtube-reference" aria-label="Song reference" hidden>
+      <span>
+        <strong>Song reference available</strong>
+        <span>Listen on YouTube to follow the tune and timing.</span>
+      </span>
+      <a class="reference-action" id="youtube-link" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      <iframe id="youtube-player" title="Song reference video" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </section>
+
     <nav class="song-switcher" aria-label="Change song">
       <a id="previous-song" class="song-switch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Previous</a>
       <a id="next-song" class="song-switch song-switch-next" hidden>Next song<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>

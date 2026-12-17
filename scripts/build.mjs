@@ -58,6 +58,9 @@ for (const song of songs) {
   if (song.lines.some((line) => typeof line !== 'string')) {
     throw new Error(`Every lyric line in ${songKey} must be a string.`);
   }
+  if (song.youtubeId !== undefined && !/^[\w-]{11}$/.test(song.youtubeId)) {
+    throw new Error(`Invalid YouTube video ID for ${songKey}`);
+  }
   if (song.order !== undefined) {
     if (!Number.isInteger(song.order) || song.order < 1 || !song.listLabel) {
       throw new Error(`Listed song ${songKey} must have a positive integer order and listLabel.`);
@@ -83,9 +86,13 @@ const page = (content, values) => render(baseTemplate, {
   pageScripts: values.pageScripts ?? ''
 });
 
+const isExtra = (song) => song.slug === 'gabriyelinte' || song.order >= 24;
 const browserSongData = Object.fromEntries(collections.map((collection) => [
   collection.language,
-  collection
+  {
+    ...collection,
+    songs: collection.songs.map(song => isExtra(song) ? { ...song, extra: true } : song)
+  }
 ]));
 generatedFiles.push({
   outputPath: 'scripts/song-data.js',
@@ -100,23 +107,24 @@ generatedFiles.push({
     pageTitle: 'House Visit Lyrics · Christmas Carol Rounds',
     root: '',
     bodyClass: 'lyrics-page',
-    pageScripts: '  <script src="scripts/song-data.js" defer></script>\n  <script src="scripts/lyrics.js?v=7" defer></script>'
+    pageScripts: '  <script src="scripts/song-data.js" defer></script>\n  <script src="scripts/lyrics.js?v=11" defer></script>'
   })
 });
 
-const songItemsFor = (language) => {
+const songItemsFor = (language, extras = false) => {
   const alternateLanguage = language === 'ml' ? 'en' : 'ml';
   const alternateSongs = new Map(songs
     .filter((song) => song.language === alternateLanguage)
     .map((song) => [song.slug, song]));
   const listedSongs = songs
     .filter((song) => song.language === language && song.order !== undefined)
+    .filter((song) => isExtra(song) === extras)
     .sort((first, second) => first.order - second.order);
   return listedSongs.map((song) => {
     const href = `lyrics.html?lang=${encodeURIComponent(language)}&song=${encodeURIComponent(song.slug)}`;
     const alternate = alternateSongs.get(song.slug);
     const searchTitles = [song.title, alternate?.title, alternate?.listLabel].filter(Boolean);
-    return `          <li data-search-titles="${escapeHtml([...new Set(searchTitles)].join(' '))}"><a href="${escapeHtml(href)}">${escapeHtml(song.listLabel)}</a></li>`;
+    return `          <li value="${song.order}" data-search-titles="${escapeHtml([...new Set(searchTitles)].join(' '))}"><a href="${escapeHtml(href)}" data-number="${song.order}">${escapeHtml(song.listLabel)}</a></li>`;
   }).join('\n');
 };
 
@@ -130,6 +138,8 @@ const indexContent = render(indexTemplate, {
   headerLogo: logoSource.trim().replace('<svg ', '<svg class="brand-mark" width="42" height="42" aria-hidden="true" focusable="false" '),
   malayalamChurchName: escapeHtml(malayalamCollection.churchName),
   malayalamSongItems: songItemsFor('ml'),
+  malayalamExtras: songItemsFor('ml', true),
+  englishExtras: songItemsFor('en', true),
   englishChurchName: escapeHtml(englishCollection.churchName),
   englishSongItems: songItemsFor('en')
 });

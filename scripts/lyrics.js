@@ -259,10 +259,12 @@
       titleElement.textContent = song.title;
       messageElement.hidden = true;
       renderLines(song.lines);
-      const listedSongs = collection.songs.filter((entry) => Number.isInteger(entry.order)).sort((a, b) => a.order - b.order);
+      const listedSongs = collection.songs
+        .filter((entry) => Number.isInteger(entry.order))
+        .sort((a, b) => Number(!!a.extra) - Number(!!b.extra) || a.order - b.order);
       const position = listedSongs.findIndex((entry) => entry.slug === slug);
       if (songNumber && position >= 0) {
-        songNumber.querySelector('strong').textContent = String(position + 1).padStart(2, '0');
+        songNumber.querySelector('strong').textContent = String(song.order).padStart(2, '0');
         songNumber.hidden = false;
       }
       const setSongLink = (element, entry) => {
@@ -275,6 +277,17 @@
       setSongLink(nextSong, listedSongs[position + 1]);
       const alternateLanguage = language === 'ml' ? 'en' : 'ml';
       const alternateSong = window.CAROL_SONG_DATA[alternateLanguage]?.songs.find((entry) => entry.slug === slug);
+      const reference = document.querySelector('#youtube-reference');
+      const englishSong = language === 'en' ? song : alternateSong;
+      const videoId = englishSong?.youtubeId ?? song.youtubeId ?? alternateSong?.youtubeId;
+      reference.hidden = !videoId;
+      if (videoId) {
+        const id = encodeURIComponent(videoId);
+        document.querySelector('#youtube-link').href = 'https://www.youtube.com/watch?v=' + id;
+        const player = document.querySelector('#youtube-player');
+        player.title = song.title + ' – YouTube';
+        player.src = 'https://www.youtube-nocookie.com/embed/' + id;
+      }
       if (songLanguages && alternateSong) {
         for (const songLanguage of ['ml', 'en']) {
           const link = document.querySelector('#song-language-' + songLanguage);

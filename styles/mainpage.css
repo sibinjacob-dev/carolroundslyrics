@@ -170,11 +170,16 @@ a {
     margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: songs;
 }
 
-.songlistMalayalam li {
-    counter-increment: songs;
+.song-extras h2 {
+    margin: 1.5rem 2px .5rem;
+    color: var(--text);
+    font: 600 1rem "Poppins", system-ui, sans-serif;
+}
+
+.song-extras:not(:has(li:not([hidden]))) {
+    display: none;
 }
 
 .songlistMalayalam li a {
@@ -192,7 +197,7 @@ a {
 }
 
 .songlistMalayalam li a::before {
-    content: counter(songs);
+    content: attr(data-number);
     display: grid;
     place-items: center;
     height: 1.5rem;
@@ -423,6 +428,58 @@ a {
     text-align: center;
     overflow-wrap: anywhere;
 }
+
+#youtube-reference:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: .75rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font: .9rem/1.5 "Poppins", system-ui, sans-serif;
+    text-decoration: none;
+}
+#youtube-reference strong {
+    display: block;
+    color: var(--song-title);
+    font-size: 1rem;
+    margin-bottom: .2rem;
+}
+.reference-action {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font: 600 .85rem "Poppins", system-ui, sans-serif;
+    text-decoration: none;
+}
+.reference-action::before {
+    content: "▶";
+    background: #c00;
+    color: white;
+    padding: .2rem .45rem;
+    border-radius: .3rem;
+    font-size: .7rem;
+}
+.reference-action:hover { text-decoration: underline; }
+#youtube-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    border: 0;
+    border-radius: 8px;
+    background: #000;
+}
+.reader-fullscreen #youtube-reference:not([hidden]), :fullscreen #youtube-reference:not([hidden]) { display:none; }
 
 .lyric-separator {
     display:flex;

@@ -144,7 +144,8 @@ window.CAROL_SONG_DATA = {
           "Praabhavapoornnanaay uyarunnithaa",
           "Prathaapamodinneshu naathan (2)",
           "(Daivam pirakkunnu..)"
-        ]
+        ],
+        "extra": true
       },
       {
         "slug": "dhayvadhoodhanmaar",
@@ -214,7 +215,43 @@ window.CAROL_SONG_DATA = {
           "Avan pallikkacha aninjittu kannumchimmi thurannittu",
           "Kunjikkalittadikukayaayi..",
           "Ennum aaghosham unarukayaayi"
-        ]
+        ],
+        "extra": true
+      },
+      {
+        "slug": "innu-raavil-kunjaattakkilikalum",
+        "title": "Innu raavil kunjaattakkilikalum",
+        "listLabel": "Innu raavil kunjaattakkilikalum",
+        "order": 27,
+        "lines": [
+          "Innu raavil kunjaattakkilikalum",
+          "Kaattupoovum kadha paadunnu (2)",
+          "",
+          "Thaaraapadham.. thaaraapadham thaalolikkum naathane",
+          "Maalaakhamaar varavelkkunnu (2)",
+          "(Innu raavil…)",
+          "",
+          "Ee nalla raathriyil ee yaamathil",
+          "Eerayanaam meghangal kaikoorkkumbol (2)",
+          "",
+          "Bethalem ennoru bhooswargathil",
+          "Raajaadhi raajanu varavariyichu (2)",
+          "",
+          "Kunjaadukal.. kunjaadukal varavelkka naathanu",
+          "Maalaakhamaar sthuthi paadunnu (2)",
+          "(Innu raavil…)",
+          "",
+          "Poothinkal poomaala ekunnithaa",
+          "Poovaaya poovellaam pookkunnithaa (2)",
+          "",
+          "Ee raavil venmegham chaanchaadumbol",
+          "Kulirkaattil kingini aadum pole (2)",
+          "",
+          "Thaaraapadham.. thaaraapadham thaalolikkum naathane",
+          "Maalaakhamaar varavelkkunnu (2)",
+          "(Innu raavil…)"
+        ],
+        "extra": true
       },
       {
         "slug": "kaazhchavechidunnu",
@@ -242,7 +279,8 @@ window.CAROL_SONG_DATA = {
           "Halleluya paadidaam naam",
           "Vattamittu koottarothu paadidaam naam.",
           "(Kaazhcha vechidunnu)"
-        ]
+        ],
+        "extra": true
       },
       {
         "slug": "kannum-kannum",
@@ -324,6 +362,43 @@ window.CAROL_SONG_DATA = {
           "",
           "(Kanyakayamma Badalaheemin Pokunnueraam ...)"
         ]
+      },
+      {
+        "slug": "kizhakkunnethiya-raajaakkal",
+        "youtubeId": "Pf2aj1dOgvM",
+        "title": "Kizhakkunnethiya raajaakkal",
+        "listLabel": "Kizhakkunnethiya raajaakkal",
+        "order": 28,
+        "lines": [
+          "Kizhakkunnethiya raajaakkal",
+          "Ulakin naathane kaanaanaayi",
+          "Manjaninjoru paathiraa neram",
+          "Bethlahemil vannaalo ....",
+          "Kaazhchakalekee saamodam",
+          "",
+          "Manukulathin rakshakanaayi",
+          "Manninum vinninum raajanaayi",
+          "Kaalikal meyum pulkkoodu thannil",
+          "Lokathin punyamaayi Yeshunaathan",
+          "Lokathin punyamaayi Yeshunaathan",
+          "Madhurageetham muzhangi .. bhoomiyillengum aanandam",
+          "Aakaasha sainyam paadunnu, aathmeeya naathane vaazhthunnu",
+          "Madhurageetham muzhangi .. bhoomiyillengum aanandam",
+          "Aakaasha sainyam paadunnu, aathmeeya naathane vaazhthunnu",
+          "Madhurageetham muzhangi .. bhoomiyillengum aanandam",
+          "Aakaasha sainyam paadunnu, aathmeeya naathane vaazhthunnu",
+          "",
+          "Kunjilam kayyil muthamidaan aattidayanmaar vempidunnu",
+          "Sad vaartha kettittaanandam poondu vaazhthivanangi srishtiganam",
+          "Aanandam poondee srishtiganam",
+          "Madhurageetham muzhangi .. bhoomiyillengum aanandam",
+          "Aakaasha sainyam paadunnu, aathmeeya naathane vaazhthunnu",
+          "Madhurageetham muzhangi .. bhoomiyillengum aanandam",
+          "Aakaasha sainyam paadunnu, aathmeeya naathane vaazhthunnu",
+          "",
+          "Kizhakku ninnethiya raajaakkal ......"
+        ],
+        "extra": true
       },
       {
         "slug": "marthya-kula-paapam",
@@ -744,7 +819,8 @@ window.CAROL_SONG_DATA = {
           "Mannin samaadhaana raathri",
           "",
           "Unni pirannu Unni Yeshu pirannu..."
-        ]
+        ],
+        "extra": true
       },
       {
         "slug": "thaarakamvannidhiche",
@@ -992,7 +1068,8 @@ window.CAROL_SONG_DATA = {
           "പ്രാഭവപൂർണ്ണനായ് ഉയരുന്നിതാ",
           "പ്രതാപമോടിന്നേശുനാഥൻ (2)",
           "(ദൈവം പിറക്കുന്നു..)"
-        ]
+        ],
+        "extra": true
       },
       {
         "slug": "dhayvadhoodhanmaar",
@@ -1062,7 +1139,43 @@ window.CAROL_SONG_DATA = {
           "അവൻ പള്ളിക്കച്ച അണിഞ്ഞിട്ട് കണ്ണുംചിമ്മി തുറന്നിട്ട്",
           "കുഞ്ഞിക്കാലിട്ടടിക്കുകയായ് ..",
           "എന്നും ആഘോഷം ഉണരുകയായ്"
-        ]
+        ],
+        "extra": true
+      },
+      {
+        "slug": "innu-raavil-kunjaattakkilikalum",
+        "title": "ഇന്നു രാവിൽ കുഞ്ഞാറ്റക്കിളികളും",
+        "listLabel": "ഇന്നു രാവിൽ കുഞ്ഞാറ്റക്കിളികളും",
+        "order": 27,
+        "lines": [
+          "ഇന്നു രാവിൽ കുഞ്ഞാറ്റക്കിളികളും",
+          "കാട്ടുപൂവും കഥ പാടുന്നു (2)",
+          "",
+          "താരാപഥം.. താരാപഥം താലോലിക്കും നാഥനേ",
+          "മാലാഖമാർ വരവേൽക്കുന്നു (2)",
+          "(ഇന്നു രാവിൽ…)",
+          "",
+          "ഈ നല്ല രാത്രിയിൽ ഈ യാമത്തിൽ",
+          "ഈറയനാം മേഘങ്ങൾ കൈകോർക്കുമ്പോൾ (2)",
+          "",
+          "ബേതലേം എന്നൊരു ഭൂസ്വർഗ്ഗത്തിൽ",
+          "രാജാധി രാജന് വരവറിയിച്ച് (2)",
+          "",
+          "കുഞ്ഞാടുകൾ.. കുഞ്ഞാടുകൾ വരവേൽക്ക നാഥന്",
+          "മാലാഖമാർ സ്തുതി പാടുന്നു (2)",
+          "(ഇന്നു രാവിൽ…)",
+          "",
+          "പൂത്തിങ്കൾ പൂമാല ഏകുന്നിതാ",
+          "പൂവായ പൂവെല്ലാം പൂക്കുന്നിതാ (2)",
+          "",
+          "ഈ രാവിൽ വെൺമേഘം ചാഞ്ചാടുമ്പോൾ",
+          "കുളിർകാറ്റിൽ കിങ്ങിണി ആടും പോലെ (2)",
+          "",
+          "താരാപഥം.. താരാപഥം താലോലിക്കും നാഥനേ",
+          "മാലാഖമാർ വരവേൽക്കുന്നു (2)",
+          "(ഇന്നു രാവിൽ…)"
+        ],
+        "extra": true
       },
       {
         "slug": "kaazhchavechidunnu",
@@ -1090,7 +1203,8 @@ window.CAROL_SONG_DATA = {
           "ഹാലേലുയ്യ പാടിടാം നാം",
           "വട്ടമിട്ടു കൂട്ടരൊത്തു പാടിടാം നാം.",
           "(കാഴ്ച്ച വെച്ചിടുന്നു)"
-        ]
+        ],
+        "extra": true
       },
       {
         "slug": "kannumkannum",
@@ -1140,6 +1254,42 @@ window.CAROL_SONG_DATA = {
           "",
           "(കന്യകയമ്മ ബദലാഹീമിന് പോകുന്നേരം ... )"
         ]
+      },
+      {
+        "slug": "kizhakkunnethiya-raajaakkal",
+        "title": "കിഴക്കുന്നെത്തിയ രാജാക്കൾ",
+        "listLabel": "കിഴക്കുന്നെത്തിയ രാജാക്കൾ",
+        "order": 28,
+        "lines": [
+          "കിഴക്കുന്നെത്തിയ രാജാക്കൾ",
+          "ഉലകിൻ നാഥനെ കാണാനായി",
+          "മഞ്ഞണിഞ്ഞൊരു പാതിരാ നേരം",
+          "ബെത്ലഹേമിൽ വന്നാലോ ....",
+          "കാഴ്ചകളേകീ  സാമോദം",
+          "",
+          "മനുകുലത്തിൻ രക്ഷകനായി",
+          "മണ്ണിനും വിണ്ണിനും രാജനായി",
+          "കാലികൾ മേയും പുൽക്കൂട് തന്നിൽ",
+          "ലോകത്തിൻ പുണ്യമായി യേശുനാഥൻ",
+          "ലോകത്തിൻ പുണ്യമായി യേശുനാഥൻ",
+          "മധുരഗീതം മുഴങ്ങി .. ഭൂമിയില്ലെങ്ങും ആനന്ദം",
+          "ആകാശ സൈന്യം പാടുന്നു , ആത്മീയ നാഥനെ വാഴ്ത്തുന്നു",
+          "മധുരഗീതം മുഴങ്ങി .. ഭൂമിയില്ലെങ്ങും ആനന്ദം",
+          "ആകാശ സൈന്യം പാടുന്നു , ആത്മീയ നാഥനെ വാഴ്ത്തുന്നു",
+          "മധുരഗീതം മുഴങ്ങി .. ഭൂമിയില്ലെങ്ങും ആനന്ദം",
+          "ആകാശ സൈന്യം പാടുന്നു , ആത്മീയ നാഥനെ വാഴ്ത്തുന്നു",
+          "",
+          "കുഞ്ഞിളം കയ്യിൽ മുത്തമിടാൻ ആട്ടിടയന്മാർ  വെമ്പിടുന്നു",
+          "സദ്‌വാർത്ത കേട്ടിട്ടാനന്ദം പൂണ്ടു വാഴ്ത്തിവണങ്ങി സൃഷ്ടിഗണം",
+          "ആനന്ദം പൂണ്ടീ സൃഷ്ടിഗണം",
+          "മധുരഗീതം മുഴങ്ങി .. ഭൂമിയില്ലെങ്ങും ആനന്ദം",
+          "ആകാശ സൈന്യം പാടുന്നു , ആത്മീയ നാഥനെ വാഴ്ത്തുന്നു",
+          "മധുരഗീതം മുഴങ്ങി .. ഭൂമിയില്ലെങ്ങും ആനന്ദം",
+          "ആകാശ സൈന്യം പാടുന്നു , ആത്മീയ നാഥനെ വാഴ്ത്തുന്നു",
+          "",
+          "കിഴക്കു നിന്നെത്തിയ രാജാക്കൾ ......"
+        ],
+        "extra": true
       },
       {
         "slug": "marthya-kula-paapam",
@@ -1537,7 +1687,8 @@ window.CAROL_SONG_DATA = {
           "മണ്ണിൻ സമാധാന രാത്രി",
           "",
           "ഉണ്ണി പിറന്നു ഉണ്ണി യേശു പിറന്നു..."
-        ]
+        ],
+        "extra": true
       },
       {
         "slug": "thaarakamvannidhiche",

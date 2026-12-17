@@ -44,8 +44,11 @@ const lyricScript = await readFile(new URL('./lyrics.js', import.meta.url), 'utf
 const appScript = await readFile(new URL('./app.js', import.meta.url), 'utf8');
 const preferences = new Map();
 
-function render(search) {
+function render(search, prepareSongs) {
   const elements = {
+    '#youtube-reference': new MockNode('section'),
+    '#youtube-link': new MockNode('a'),
+    '#youtube-player': new MockNode('iframe'),
     '#song-title': new MockNode('h1'),
     '#lyrics-content': new MockNode('div'),
     '#lyrics-message': new MockNode('p'),
@@ -106,6 +109,7 @@ function render(search) {
   });
   vm.runInContext(appScript, context);
   vm.runInContext(dataScript, context);
+  prepareSongs?.(context.window.CAROL_SONG_DATA);
   vm.runInContext(lyricScript, context);
   const advanceFrame = (time) => {
     const [id, callback] = frames.entries().next().value;
@@ -118,7 +122,25 @@ function render(search) {
   return { document: globalThis.document, elements, advanceFrame, toggleTheme, scrollTop: () => scrollTop };
 }
 
-const english = render('?lang=en&song=kannumkannum');
+for (const language of ['ml', 'en']) {
+  const { elements } = render(`?lang=${language}&song=gabriyelinte`);
+  assert.match(elements['#previous-song'].href, /song=marthya-kula-paapam$/);
+  assert.match(elements['#next-song'].href, /song=daivam-pirakkunnu$/);
+}
+
+const english = render('?lang=en&song=kannumkannum', (data) => {
+  for (const collection of Object.values(data)) {
+    delete collection.songs.find(song => song.slug === 'kannumkannum').youtubeId;
+  }
+});
+assert.equal(english.elements['#youtube-reference'].hidden, true);
+assert.ok(!english.elements['#youtube-player'].src);
+const linked = render('?lang=ml&song=kannumkannum', (data) => {
+  data.en.songs.find(song => song.slug === 'kannumkannum').youtubeId = 'testID_1234';
+});
+assert.equal(linked.elements['#youtube-reference'].hidden, false);
+assert.equal(linked.elements['#youtube-link'].href, 'https://www.youtube.com/watch?v=testID_1234');
+assert.equal(linked.elements['#youtube-player'].src, 'https://www.youtube-nocookie.com/embed/testID_1234');
 assert.equal(english.elements['#song-title'].textContent, 'Kannum Kannum Kaathirunnu');
 assert.equal(english.elements['#home-link'].href, 'index.html?lang=en');
 assert.equal(english.elements['#lyrics-message'].hidden, true);

@@ -3,6 +3,13 @@
 This is a data-driven static lyrics website. Every song opens through the same
 `lyrics.html` page, so there is no HTML file to maintain for each song.
 
+## Add a YouTube reference
+
+Set `youtubeId` on the song in `SongsEnglish/songs.json` to the 11-character
+video ID after `watch?v=` or `youtu.be/`, then run `npm run build`.
+Both languages use the same video for matching slugs. The button appears
+below the lyrics only when a video ID is set.
+
 ## Update a song
 
 1. Open `SongsEnglish/songs.json` or `SongsMalayalam/songs.json`.

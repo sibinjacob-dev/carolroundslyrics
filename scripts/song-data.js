@@ -123,6 +123,30 @@ window.CAROL_SONG_DATA = {
         ]
       },
       {
+        "slug": "daivam-pirakkunnu",
+        "title": "Daivam pirakkunnu",
+        "listLabel": "Daivam pirakkunnu",
+        "order": 24,
+        "lines": [
+          "Daivam pirakkunnu.. manushyanaayi Bethlahemil",
+          "Manjupeyyunna malarmadakkil.. Halleluya.. Halleluya",
+          "Mannilum vinnilum mandahaasam peyyum madhuramanoharagaanam..",
+          "Halleluya.. Halleluya... (Daivam pirakkunnu..)",
+          "",
+          "Paathiraavil manjetteeranaay..",
+          "Paarinte naathan pirakkukayaay (2)",
+          "Paadiyaarkku veena meettu..",
+          "Daivathin daasare onnu cheru (2)",
+          "(Daivam pirakkunnu..)",
+          "",
+          "Pakalonu munpe pithaavinte hruthile",
+          "Shreeyeshu sunuvaam udayasooryan (2)",
+          "Praabhavapoornnanaay uyarunnithaa",
+          "Prathaapamodinneshu naathan (2)",
+          "(Daivam pirakkunnu..)"
+        ]
+      },
+      {
         "slug": "dhayvadhoodhanmaar",
         "title": "Rajarajaneshurajan Inneeravathil",
         "lines": [
@@ -190,6 +214,34 @@ window.CAROL_SONG_DATA = {
           "Avan pallikkacha aninjittu kannumchimmi thurannittu",
           "Kunjikkalittadikukayaayi..",
           "Ennum aaghosham unarukayaayi"
+        ]
+      },
+      {
+        "slug": "kaazhchavechidunnu",
+        "title": "Kaazhchavechidunnu",
+        "listLabel": "Kaazhchavechidunnu",
+        "order": 25,
+        "lines": [
+          "Kaazhchavechidunnu kaazhchavechidunnu",
+          "Ponnu mooru kunthirikkam kaazhchavechidunnu (2)",
+          "",
+          "Loka naathan innu",
+          "Jaathaanaayaalo",
+          "Maanava paapam theerkkaan",
+          "Jaathaanaayaalo",
+          "",
+          "Paadaaminnu Naam aadaaminnu",
+          "Thappukotti thaalamode paadaaminnu",
+          "(Kaazhcha vechidunnu (2))",
+          "",
+          "Aattidayar koottamaay aadipaadi",
+          "Nee vanna dinam maanavarinnaadippaadi (2)",
+          "Vinnil vaazhum daivaminnu mannil vannu",
+          "Ee loka paapam neekkiduvaan naathan vannu.",
+          "",
+          "Halleluya paadidaam naam",
+          "Vattamittu koottarothu paadidaam naam.",
+          "(Kaazhcha vechidunnu)"
         ]
       },
       {
@@ -271,6 +323,25 @@ window.CAROL_SONG_DATA = {
           "Appol Ponkumaaran Pulkkoodaththil Jaathanaayi (2)",
           "",
           "(Kanyakayamma Badalaheemin Pokunnueraam ...)"
+        ]
+      },
+      {
+        "slug": "marthya-kula-paapam",
+        "title": "Marthya kula paapam theerppaan innihathil",
+        "listLabel": "Marthya kula paapam theerppaan innihathil",
+        "order": 23,
+        "lines": [
+          "Marthya kula paapam theerppaan innihathil (2)",
+          "Vannu piranneedunna en perkkaayi (2)",
+          "",
+          "Paar paar enthu kaazhcha, kel kel enthathbhutham",
+          "Paaridathil jaathanaayi kel kel kel (2)",
+          "",
+          "Nithyanaam puthranaakum daivaputhran (2)",
+          "Vannu piranneedunnu en perkkaay (2)",
+          "",
+          "Paar paar enthu kaazhcha, kel kel enthathbhutham",
+          "Paaridathil jaathanaayi kel kel kel (2)"
         ]
       },
       {
@@ -851,6 +922,30 @@ window.CAROL_SONG_DATA = {
         ]
       },
       {
+        "slug": "daivam-pirakkunnu",
+        "title": "ദൈവം പിറക്കുന്നു",
+        "listLabel": "ദൈവം പിറക്കുന്നു",
+        "order": 24,
+        "lines": [
+          "ദൈവം പിറക്കുന്നു.. മനുഷ്യനായി ബത്ലഹേമിൽ",
+          "മഞ്ഞുപെയ്യുന്ന മലർമടക്കിൽ.. ഹല്ലേലുയാ.. ഹല്ലേലുയാ",
+          "മണ്ണിലും വിണ്ണിലും മന്ദഹാസം പെയ്യും മധുരമനോഹരഗാനം..",
+          "ഹല്ലേലുയാ.. ഹല്ലേലുയാ... (ദൈവം പിറക്കുന്നു..)",
+          "",
+          "പാതിരാവിൽ മഞ്ഞേറ്റീറനായ്..",
+          "പാരിന്റെ നാഥൻ പിറക്കുകയായ് (2)",
+          "പാടിയാർക്കു വീണ മീട്ടു..",
+          "ദൈവത്തിൻ ദാസരെ ഒന്നു ചേരു (2)",
+          "(ദൈവം പിറക്കുന്നു..)",
+          "",
+          "പകലോനു മുൻപേ പിതാവിന്റെ ഹൃത്തിലെ",
+          "ശ്രീയേശുസുനുവാമുദയസൂര്യൻ (2)",
+          "പ്രാഭവപൂർണ്ണനായ് ഉയരുന്നിതാ",
+          "പ്രതാപമോടിന്നേശുനാഥൻ (2)",
+          "(ദൈവം പിറക്കുന്നു..)"
+        ]
+      },
+      {
         "slug": "dhayvadhoodhanmaar",
         "title": "രാജരാജനേശുരാജൻ ഇന്നീരാവതിൽ",
         "lines": [
@@ -921,6 +1016,34 @@ window.CAROL_SONG_DATA = {
         ]
       },
       {
+        "slug": "kaazhchavechidunnu",
+        "title": "കാഴ്ചവെച്ചിടുന്നു",
+        "listLabel": "കാഴ്ചവെച്ചിടുന്നു",
+        "order": 25,
+        "lines": [
+          "കാഴ്ചവെച്ചിടുന്നു കാഴ്ചവെച്ചിടുന്നു",
+          "പൊന്നു മൂരു കുന്തിരിക്കം കാഴ്ചവെച്ചിടുന്നു (2)",
+          "",
+          "ലോക നാഥൻ ഇന്ന്",
+          "ജാഥാനയാലോ",
+          "മാനവ പാപം തീർക്കാൻ",
+          "ജാഥാനയാലോ",
+          "",
+          "പാടാമിന്നു നാം ആടാമിന്നു",
+          "തപ്പുകൊട്ടി താളമോടെ പാടാമിന്ന്",
+          "(കാഴ്ച വെച്ചിടുന്നു (2))",
+          "",
+          "ആട്ടിടയർ കൂട്ടമായ് ആടിപാടി",
+          "നീ വന്ന ദിനം മാനവരിന്നാടിപ്പാടി (2)",
+          "വിണ്ണിൽ വാഴും ദൈവമിന്നു മണ്ണിൽ വന്നു",
+          "ഈ ലോക പാപം നീക്കിടുവാൻ നാഥൻ വന്നു.",
+          "",
+          "ഹാലേലുയ്യ പാടിടാം നാം",
+          "വട്ടമിട്ടു കൂട്ടരൊത്തു പാടിടാം നാം.",
+          "(കാഴ്ച്ച വെച്ചിടുന്നു)"
+        ]
+      },
+      {
         "slug": "kannumkannum",
         "title": "കണ്ണും കണ്ണും കാത്തിരുന്നു",
         "listLabel": "കണ്ണും കണ്ണും കാത്തിരുന്നു",
@@ -967,6 +1090,25 @@ window.CAROL_SONG_DATA = {
           "അപ്പോൾ പോൻകുമാരൻ പുൽകൂടത്തിൽ ജാതനായി (2)",
           "",
           "(കന്യകയമ്മ ബദലാഹീമിന് പോകുന്നേരം ... )"
+        ]
+      },
+      {
+        "slug": "marthya-kula-paapam",
+        "title": "മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ",
+        "listLabel": "മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ",
+        "order": 23,
+        "lines": [
+          "മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ (2)",
+          "വന്നു പിറന്നീടുന്ന എൻ പേർക്കായി (2)",
+          "",
+          "പാർ പാർ എന്തു കാഴ്ച, കേൾ കേൾ എന്തത്ഭുതം",
+          "പാരിടത്തിൽ ജാതനായി കേൾ കേൾ കേൾ (2)",
+          "",
+          "നിത്യനാം പുത്രനാകും ദൈവപുത്രൻ (2)",
+          "വന്നു പിറന്നീടുന്നു എൻ പേർക്കായ് (2)",
+          "",
+          "പാർ പാർ എന്തു കാഴ്ച, കേൾ കേൾ എന്തത്ഭുതം",
+          "പാരിടത്തിൽ ജാതനായി കേൾ കേൾ കേൾ (2)"
         ]
       },
       {

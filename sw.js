@@ -1,4 +1,4 @@
-const CACHE_NAME = 'carol-lyrics-shell-v43';
+const CACHE_NAME = 'carol-lyrics-shell-v46';
 const APP_SHELL = [
   './', './index.html', './lyrics.html', './styles/mainpage.css?v=5.2.11',
   './scripts/index.js?v=3', './scripts/lyrics.js?v=7', './scripts/song-data.js', './scripts/app.js?v=3',

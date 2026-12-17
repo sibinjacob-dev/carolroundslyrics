@@ -36,7 +36,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Arima:wght@100..700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="scripts/app.js?v=3"></script>
-  <link rel="stylesheet" href="styles/mainpage.css?v=5.2.15">
+  <link rel="stylesheet" href="styles/mainpage.css?v=5.2.33">
 </head>
 <body class="song-index-page">
   <div class="christmas-backdrop" aria-hidden="true">
@@ -95,39 +95,85 @@
     </svg>
   </div>
   <div class="container-fluid site-shell">
-    <header class="brand-header">
-      <div class="brand-row">
-        <svg class="brand-mark" width="42" height="42" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <div class="songbook-intro" hidden>
+      <div class="index-book intro-cover">
+        <span class="brand-season">2026</span>
+        <strong>Christmas Carol Rounds</strong>
+        <p role="status">Loading your songbook…</p>
+        <small>Tap anywhere to skip</small>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const intro = document.currentScript.previousElementSibling;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          if (sessionStorage.getItem('songbook-intro')) return;
+          sessionStorage.setItem('songbook-intro', 'seen');
+        } catch { return; }
+        const image = new Image(450, 345);
+        const message = intro.querySelector('[role="status"]');
+        const dismiss = () => {
+          window.removeEventListener('keydown', dismiss);
+          intro.remove();
+        };
+        image.alt = '';
+        image.onerror = () => image.remove();
+        image.src = 'img/carol-rounds-animation.webp';
+        intro.querySelector('strong').after(image);
+        intro.hidden = false;
+        intro.onclick = dismiss;
+        window.addEventListener('keydown', dismiss, { once: true });
+        const checkLoading = () => {
+          if (!intro.isConnected) return;
+          if (!navigator.onLine) {
+            message.textContent = 'You appear to be offline. Please check your network coverage.';
+          } else if (image.complete && document.readyState === 'complete') {
+            intro.classList.add('intro-ready');
+            window.setTimeout(dismiss, 320);
+            return;
+          } else {
+            message.textContent = 'Loading is taking longer than usual. Your connection may be slow.';
+          }
+          window.setTimeout(dismiss, 2400);
+        };
+        window.setTimeout(checkLoading, 1600);
+      })();
+    </script>
+    <div class="index-book">
+      <header class="brand-header">
+        <div class="brand-row">
+          <svg class="brand-mark" width="42" height="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="16" fill="#a51d35"/>
   <path d="M32 49c-7-5-14-6-22-4V27c8-2 15-1 22 4 7-5 14-6 22-4v18c-8-2-15-1-22 4Zm0-18v18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M16 34c4-.4 8 .4 11 2m-11 3c4-.4 8 .4 11 2m21-7c-4-.4-8 .4-11 2m11 3c-4-.4-8 .4-11 2" fill="none" stroke="#f5ccd5" stroke-width="1.5" stroke-linecap="round"/>
   <path d="M32 7c.8 6.5 2.8 8.4 9 9-6.2.7-8.2 2.7-9 9-.8-6.3-2.8-8.3-9-9 6.2-.6 8.2-2.5 9-9Z" fill="#fff"/>
 </svg>
-        <div>
-          <h1 class="brand-name">
-            <span class="arima-Malayalam" lang="ml" data-language-title="ml">തുരുത്തിക്കാട് മാർത്തോമ്മാ ഇടവക</span>
-            <span lang="en" data-language-title="en" hidden>Thuruthicadu Mar Thoma Church</span>
-          </h1>
-          <p class="brand-subtitle">
-            <span class="arima-Malayalam" id="song-list-title-ml" lang="ml" data-language-title="ml">ക്രിസ്മസ് കരോൾ റൗണ്ട്സ്</span>
-            <span id="song-list-title-en" lang="en" data-language-title="en" hidden>Christmas Carol Rounds</span>
-          </p>
+          <div>
+            <h1 class="brand-name">
+              <span class="arima-Malayalam" lang="ml" data-language-title="ml">തുരുത്തിക്കാട് മാർത്തോമ്മാ ഇടവക</span>
+              <span lang="en" data-language-title="en" hidden>Thuruthicadu Mar Thoma Church</span>
+            </h1>
+            <p class="brand-subtitle">
+              <span class="arima-Malayalam" id="song-list-title-ml" lang="ml" data-language-title="ml">ക്രിസ്മസ് കരോൾ റൗണ്ട്സ്</span>
+              <span id="song-list-title-en" lang="en" data-language-title="en" hidden>Christmas Carol Rounds</span>
+            </p>
+          </div>
+          <span class="brand-season">2026</span>
+          <button class="theme-toggle icon-control" type="button" data-theme-toggle aria-label="Night mode" title="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-night"></use></svg></button>
         </div>
-        <span class="brand-season">2026</span>
-        <button class="theme-toggle icon-control" type="button" data-theme-toggle aria-label="Night mode" title="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-night"></use></svg></button>
-      </div>
 
-      <nav class="nav nav-pills nav-justified langHead" aria-label="Lyrics language">
-        <a class="nav-item nav-link active" href="index.html?lang=ml" data-language-tab="ml" aria-controls="songs-ml">മലയാളം</a>
-        <a class="nav-item nav-link" href="index.html?lang=en" data-language-tab="en" aria-controls="songs-en">Manglish</a>
-      </nav>
-    </header>
+        <nav class="nav nav-pills nav-justified langHead" aria-label="Lyrics language">
+          <a class="nav-item nav-link active" href="index.html?lang=ml" data-language-tab="ml" aria-controls="songs-ml">മലയാളം</a>
+          <a class="nav-item nav-link" href="index.html?lang=en" data-language-tab="en" aria-controls="songs-en">Manglish</a>
+        </nav>
+      </header>
 
-    <main class="songlistmain">
-      <section class="songlistMalayalam arima-Malayalam" id="songs-ml" data-language-panel="ml" aria-labelledby="song-list-title-ml">
-        <label class="song-search" for="song-search-ml"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search in Malayalam or Manglish</span><input id="song-search-ml" type="search" placeholder="Search in Malayalam or Manglish" autocomplete="off" data-song-search="ml"></label>
-        <p class="song-count" data-song-count="ml"></p>
-        <ol>
+      <main class="songlistmain">
+        <section class="songlistMalayalam arima-Malayalam" id="songs-ml" data-language-panel="ml" aria-labelledby="song-list-title-ml">
+          <label class="song-search" for="song-search-ml"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search in Malayalam or Manglish</span><input id="song-search-ml" type="search" placeholder="Search in Malayalam or Manglish" autocomplete="off" data-song-search="ml"></label>
+          <p class="song-count" data-song-count="ml"></p>
+          <ol>
           <li value="1" data-search-titles="കണ്ണും കണ്ണും കാത്തിരുന്നു Kannum Kannum Kaathirunnu"><a href="lyrics.html?lang=ml&amp;song=kannumkannum" data-number="1">കണ്ണും കണ്ണും കാത്തിരുന്നു</a></li>
           <li value="2" data-search-titles="ചന്ദ്രനും താരങ്ങളും Chandranum Thaarangalum"><a href="lyrics.html?lang=ml&amp;song=chandranumtharangalum" data-number="2">ചന്ദ്രനും താരങ്ങളും</a></li>
           <li value="3" data-search-titles="മുത്തേ മുത്തേ മുത്തേ പോന്നോമനേ Muthe Muthe Muthe Ponnomane"><a href="lyrics.html?lang=ml&amp;song=muthe-muthe" data-number="3">മുത്തേ മുത്തേ മുത്തേ പോന്നോമനേ</a></li>
@@ -150,24 +196,24 @@
           <li value="20" data-search-titles="താരകം വന്നുദിച്ചേ Thaarakam vannudiche"><a href="lyrics.html?lang=ml&amp;song=thaarakamvannidhiche" data-number="20">താരകം വന്നുദിച്ചേ</a></li>
           <li value="22" data-search-titles="ഉണർന്നെഴുന്നേൽക്കാം പ്രിയ കൂട്ടരേ Unarnnezhunnelkkaam priya koottare"><a href="lyrics.html?lang=ml&amp;song=unarnnezhunnelkkaam-priya-koottare" data-number="22">ഉണർന്നെഴുന്നേൽക്കാം പ്രിയ കൂട്ടരേ</a></li>
           <li value="23" data-search-titles="മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ Marthya kula paapam theerppaan innihathil"><a href="lyrics.html?lang=ml&amp;song=marthya-kula-paapam" data-number="23">മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ</a></li>
-        </ol>
-        <div class="song-extras">
-          <h2 lang="en">Extras</h2>
-          <ol>
+          </ol>
+          <div class="song-extras">
+            <h2 lang="en">Extras</h2>
+            <ol>
           <li value="21" data-search-titles="ഗബ്രിയേലിന്റെ ദര്‍ശനസാഫല്യമായ്.. Gabriyellinte darshanasafalyamaayi"><a href="lyrics.html?lang=ml&amp;song=gabriyelinte" data-number="21">ഗബ്രിയേലിന്റെ ദര്‍ശനസാഫല്യമായ്</a></li>
           <li value="24" data-search-titles="ദൈവം പിറക്കുന്നു Daivam pirakkunnu"><a href="lyrics.html?lang=ml&amp;song=daivam-pirakkunnu" data-number="24">ദൈവം പിറക്കുന്നു</a></li>
           <li value="25" data-search-titles="കാഴ്ചവെച്ചിടുന്നു Kaazhchavechidunnu"><a href="lyrics.html?lang=ml&amp;song=kaazhchavechidunnu" data-number="25">കാഴ്ചവെച്ചിടുന്നു</a></li>
           <li value="26" data-search-titles="ശാന്ത രാത്രി തിരുരാത്രി Shaantha raathri thiruraathri"><a href="lyrics.html?lang=ml&amp;song=shaantha-raathri-thiruraathri" data-number="26">ശാന്ത രാത്രി തിരുരാത്രി</a></li>
           <li value="27" data-search-titles="ഇന്നു രാവിൽ കുഞ്ഞാറ്റക്കിളികളും Innu raavil kunjaattakkilikalum"><a href="lyrics.html?lang=ml&amp;song=innu-raavil-kunjaattakkilikalum" data-number="27">ഇന്നു രാവിൽ കുഞ്ഞാറ്റക്കിളികളും</a></li>
           <li value="28" data-search-titles="കിഴക്കുന്നെത്തിയ രാജാക്കൾ Kizhakkunnethiya raajaakkal"><a href="lyrics.html?lang=ml&amp;song=kizhakkunnethiya-raajaakkal" data-number="28">കിഴക്കുന്നെത്തിയ രാജാക്കൾ</a></li>
-          </ol>
-        </div>
-      </section>
+            </ol>
+          </div>
+        </section>
 
-      <section class="songlistMalayalam" id="songs-en" data-language-panel="en" aria-labelledby="song-list-title-en" hidden>
-        <label class="song-search" for="song-search-en"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search in Malayalam or Manglish</span><input id="song-search-en" type="search" placeholder="Search in Malayalam or Manglish" autocomplete="off" data-song-search="en"></label>
-        <p class="song-count" data-song-count="en"></p>
-        <ol>
+        <section class="songlistMalayalam" id="songs-en" data-language-panel="en" aria-labelledby="song-list-title-en" hidden>
+          <label class="song-search" for="song-search-en"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search in Malayalam or Manglish</span><input id="song-search-en" type="search" placeholder="Search in Malayalam or Manglish" autocomplete="off" data-song-search="en"></label>
+          <p class="song-count" data-song-count="en"></p>
+          <ol>
           <li value="1" data-search-titles="Kannum Kannum Kaathirunnu കണ്ണും കണ്ണും കാത്തിരുന്നു"><a href="lyrics.html?lang=en&amp;song=kannumkannum" data-number="1">Kannum Kannum Kaathirunnu</a></li>
           <li value="2" data-search-titles="Chandranum Thaarangalum ചന്ദ്രനും താരങ്ങളും"><a href="lyrics.html?lang=en&amp;song=chandranumtharangalum" data-number="2">Chandranum Thaarangalum</a></li>
           <li value="3" data-search-titles="Muthe Muthe Muthe Ponnomane മുത്തേ മുത്തേ മുത്തേ പോന്നോമനേ"><a href="lyrics.html?lang=en&amp;song=muthe-muthe" data-number="3">Muthe Muthe Muthe Ponnomane</a></li>
@@ -190,20 +236,21 @@
           <li value="20" data-search-titles="Thaarakam vannudiche താരകം വന്നുദിച്ചേ"><a href="lyrics.html?lang=en&amp;song=thaarakamvannidhiche" data-number="20">Thaarakam vannudiche</a></li>
           <li value="22" data-search-titles="Unarnnezhunnelkkaam priya koottare ഉണർന്നെഴുന്നേൽക്കാം പ്രിയ കൂട്ടരേ"><a href="lyrics.html?lang=en&amp;song=unarnnezhunnelkkaam-priya-koottare" data-number="22">Unarnnezhunnelkkaam priya koottare</a></li>
           <li value="23" data-search-titles="Marthya kula paapam theerppaan innihathil മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ"><a href="lyrics.html?lang=en&amp;song=marthya-kula-paapam" data-number="23">Marthya kula paapam theerppaan innihathil</a></li>
-        </ol>
-        <div class="song-extras">
-          <h2>Extras</h2>
-          <ol>
+          </ol>
+          <div class="song-extras">
+            <h2>Extras</h2>
+            <ol>
           <li value="21" data-search-titles="Gabriyellinte darshanasafalyamaayi ഗബ്രിയേലിന്റെ ദര്‍ശനസാഫല്യമായ്.. ഗബ്രിയേലിന്റെ ദര്‍ശനസാഫല്യമായ്"><a href="lyrics.html?lang=en&amp;song=gabriyelinte" data-number="21">Gabriyellinte darshanasafalyamaayi</a></li>
           <li value="24" data-search-titles="Daivam pirakkunnu ദൈവം പിറക്കുന്നു"><a href="lyrics.html?lang=en&amp;song=daivam-pirakkunnu" data-number="24">Daivam pirakkunnu</a></li>
           <li value="25" data-search-titles="Kaazhchavechidunnu കാഴ്ചവെച്ചിടുന്നു"><a href="lyrics.html?lang=en&amp;song=kaazhchavechidunnu" data-number="25">Kaazhchavechidunnu</a></li>
           <li value="26" data-search-titles="Shaantha raathri thiruraathri ശാന്ത രാത്രി തിരുരാത്രി"><a href="lyrics.html?lang=en&amp;song=shaantha-raathri-thiruraathri" data-number="26">Shaantha raathri thiruraathri</a></li>
           <li value="27" data-search-titles="Innu raavil kunjaattakkilikalum ഇന്നു രാവിൽ കുഞ്ഞാറ്റക്കിളികളും"><a href="lyrics.html?lang=en&amp;song=innu-raavil-kunjaattakkilikalum" data-number="27">Innu raavil kunjaattakkilikalum</a></li>
           <li value="28" data-search-titles="Kizhakkunnethiya raajaakkal കിഴക്കുന്നെത്തിയ രാജാക്കൾ"><a href="lyrics.html?lang=en&amp;song=kizhakkunnethiya-raajaakkal" data-number="28">Kizhakkunnethiya raajaakkal</a></li>
-          </ol>
-        </div>
-      </section>
-    </main>
+            </ol>
+          </div>
+        </section>
+      </main>
+    </div>
 
   </div>
   <footer class="site-footer">

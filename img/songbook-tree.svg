@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 -8 66 66">
+  <style>
+    .songbook-orbit { transform: translate(60px, 41px); }
+    .songbook-back { visibility: hidden; }
+    @media (prefers-reduced-motion: no-preference) {
+      .songbook-orbit { animation: circle-tree 7s linear infinite; }
+      .songbook-back { animation: behind-tree 7s steps(1) infinite; }
+      .songbook-front { animation: behind-tree 7s steps(1) -3.5s infinite; }
+      .lights { animation: glow 1.6s ease-in-out infinite alternate; }
+      .lights.warm { animation-delay: -1.6s; }
+      .star { transform-origin: 48px 7px; animation: shine 2.4s ease-in-out infinite; }
+      .sparkles { animation: glow 2.1s ease-in-out -.7s infinite alternate; }
+    }
+    @keyframes behind-tree {
+      0%, 75% { visibility: hidden; }
+      25% { visibility: visible; }
+    }
+    @keyframes circle-tree {
+      0%, 100% { transform: translate(48px, 43px) scale(1.1); }
+      12.5% { transform: translate(33px, 40px); }
+      25% { transform: translate(27px, 33px) scale(.9); }
+      37.5% { transform: translate(33px, 26px) scale(.8); }
+      50% { transform: translate(48px, 23px) scale(.75); }
+      62.5% { transform: translate(63px, 26px) scale(.8); }
+      75% { transform: translate(69px, 33px) scale(.9); }
+      87.5% { transform: translate(63px, 40px); }
+    }
+    @keyframes glow { from { opacity: .25 } to { opacity: 1 } }
+    @keyframes shine { 50% { transform: scale(1.2); filter: drop-shadow(0 0 2px #ffc04a) } }
+  </style>
+  <defs>
+    <g id="orbit-book" stroke-linejoin="round">
+      <path d="M-11-5Q-6-7 0-4Q6-7 11-5V7Q6 5 0 8Q-6 5-11 7Z" fill="#9b203b" stroke="#77172b"/>
+      <path d="M-10-6Q-5-8 0-5Q5-8 10-6V4Q5 2 0 5Q-5 2-10 4Z" fill="#fff6db" stroke="#a42940" stroke-width="1.4"/>
+      <path d="M0-5V5M-8-3Q-5-4-2-2M2-2Q5-4 8-3M-8 0Q-5-1-2 1M2 1Q5-1 8 0" fill="none" stroke="#bc8042"/>
+    </g>
+  </defs>
+  <g class="songbook-back"><use class="songbook-orbit" href="#orbit-book"/></g>
+  <ellipse cx="48" cy="45" rx="29" ry="2" fill="#ab784e" opacity=".2"/>
+  <rect x="45" y="38" width="6" height="7" rx="1" fill="#97542c"/>
+  <path fill="#15604e" d="M48 17Q42 31 29 39Q48 45 67 39Q54 30 48 17"/>
+  <path fill="#218064" d="M48 12Q42 23 33 30Q48 35 63 30Q54 23 48 12"/>
+  <path fill="#329876" d="M48 6Q44 15 37 21Q48 25 59 21Q52 15 48 6"/>
+  <path d="M41 18Q46 22 54 17M38 26Q46 32 58 25M35 36Q47 41 61 34" fill="none" stroke="#ebbd65" stroke-width="1.3"/>
+  <g class="lights" fill="#fff5bf">
+    <circle cx="44" cy="19.5" r="1.9"/><circle cx="54" cy="27" r="2"/><circle cx="40" cy="37.5" r="2"/><circle cx="59" cy="35" r="2"/>
+  </g>
+  <g class="lights warm" fill="#ff7967">
+    <circle cx="51" cy="18.5" r="2"/><circle cx="43" cy="28" r="2"/><circle cx="51" cy="38" r="2.2"/>
+  </g>
+  <g fill="#edac30">
+    <path class="star" d="m48 1 2 4 4.6.6-3.4 3.2.9 4.5-4.1-2.2-4.1 2.2.9-4.5-3.4-3.2L46 5Z"/>
+    <path class="sparkles" d="m23 14 1.5 5 4.5 1.5-4.5 1.5-1.5 5-1.5-5-4.5-1.5 4.5-1.5ZM73 20l1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM65 7l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+  </g>
+  <g class="songbook-front"><use class="songbook-orbit" href="#orbit-book"/></g>
+</svg>

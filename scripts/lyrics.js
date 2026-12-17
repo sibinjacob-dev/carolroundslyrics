@@ -228,13 +228,21 @@
   };
 
   const loadSong = () => {
+    const showMissingSong = () => {
+      document.title = '404 · Song not found · Christmas Carol Rounds';
+      document.body.classList.add('missing-page');
+    };
     const parameters = new URLSearchParams(window.location.search);
     const language = parameters.get('lang');
     const slug = parameters.get('song');
     const collection = window.CAROL_SONG_DATA?.[language];
 
-    if (!collection || !slug) {
-      showError('Choose a song from the Malayalam or Manglish song list.');
+    if (!window.CAROL_SONG_DATA) {
+      showError('The songbook could not load. Check your connection and try again.');
+      return;
+    }
+    if (!collection || !slug || !Array.isArray(collection.songs)) {
+      showMissingSong();
       return;
     }
 
@@ -247,7 +255,7 @@
       homeLink.href = `${collection.indexFile}?lang=${encodeURIComponent(language)}`;
 
       if (!song) {
-        showError('This song link is invalid or the song has been removed.');
+        showMissingSong();
         return;
       }
 
@@ -267,10 +275,27 @@
         songNumber.querySelector('strong').textContent = String(song.order).padStart(2, '0');
         songNumber.hidden = false;
       }
+      const turnKey = 'lyrics-page-turn';
+      try {
+        const turn = JSON.parse(window.sessionStorage.getItem(turnKey));
+        window.sessionStorage.removeItem(turnKey);
+        if (turn?.search === window.location.search && Date.now() - turn.time < 10000) {
+          lyricView.classList.add(turn.forward ? 'turn-next' : 'turn-previous');
+        }
+      } catch { /* Navigation still works without session storage. */ }
       const setSongLink = (element, entry) => {
         if (!entry) return;
         if (!element) return;
-        element.href = `lyrics.html?lang=${encodeURIComponent(language)}&song=${encodeURIComponent(entry.slug)}`;
+        const search = `?lang=${encodeURIComponent(language)}&song=${encodeURIComponent(entry.slug)}`;
+        element.href = 'lyrics.html' + search;
+        element.addEventListener('click', (event) => {
+          if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          try {
+            window.sessionStorage.setItem(turnKey, JSON.stringify({
+              search, forward: element === nextSong, time: Date.now()
+            }));
+          } catch { /* Keep the native link behavior. */ }
+        });
         element.hidden = false;
       };
       setSongLink(previousSong, listedSongs[position - 1]);

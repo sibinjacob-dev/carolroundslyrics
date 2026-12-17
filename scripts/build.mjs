@@ -74,6 +74,7 @@ for (const song of songs) {
   songKeys.add(songKey);
 }
 
+const missingTemplate = await readProjectFile('templates/not-found.html');
 const generatedFiles = [];
 const page = (content, values) => render(baseTemplate, {
   ...values,
@@ -99,15 +100,32 @@ generatedFiles.push({
   content: `window.CAROL_SONG_DATA = ${JSON.stringify(browserSongData, null, 2)};`
 });
 
+const projectPath = new URL(siteUrl).pathname;
+generatedFiles.push({
+  outputPath: '404.html',
+  content: page(render(missingTemplate, {
+    root: projectPath,
+    heading: 'Page not found',
+    explanation: 'This page is missing. Choose a language to open the songbook.'
+  }), {
+    root: projectPath, htmlLang: 'en', bodyClass: 'missing-page',
+    pageTitle: '404 · Page not found · Christmas Carol Rounds',
+    description: 'Return to the Christmas Carol Rounds songbook.'
+  })
+});
+const missingSong = render(missingTemplate, {
+  root: '', heading: 'Song not found',
+  explanation: 'This song link may be out of date. Find your carol in the songbook.'
+});
 generatedFiles.push({
   outputPath: 'lyrics.html',
-  content: page(songTemplate, {
+  content: page(songTemplate + '\n' + missingSong, {
     htmlLang: 'en',
     description: 'Song lyrics for Thuruthicadu Mar Thoma Church Christmas carol rounds house visits.',
     pageTitle: 'House Visit Lyrics · Christmas Carol Rounds',
     root: '',
     bodyClass: 'lyrics-page',
-    pageScripts: '  <script src="scripts/song-data.js" defer></script>\n  <script src="scripts/lyrics.js?v=11" defer></script>'
+    pageScripts: '  <script src="scripts/song-data.js" defer></script>\n  <script src="scripts/lyrics.js?v=13" defer></script>'
   })
 });
 
@@ -135,7 +153,7 @@ const collectionsByLanguage = Object.fromEntries(collections.map((collection) =>
 const malayalamCollection = collectionsByLanguage.ml;
 const englishCollection = collectionsByLanguage.en;
 const indexContent = render(indexTemplate, {
-  headerLogo: logoSource.trim().replace('<svg ', '<svg class="brand-mark" width="42" height="42" aria-hidden="true" focusable="false" '),
+  headerLogo: logoSource.trim().replace('<svg ', '<svg class="brand-mark" width="42" height="42" aria-hidden="true" '),
   malayalamChurchName: escapeHtml(malayalamCollection.churchName),
   malayalamSongItems: songItemsFor('ml'),
   malayalamExtras: songItemsFor('ml', true),

@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Arima:wght@100..700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="scripts/app.js?v=3"></script>
-  <link rel="stylesheet" href="styles/mainpage.css?v=5.2.15">
+  <link rel="stylesheet" href="styles/mainpage.css?v=5.2.33">
 </head>
 <body class="lyrics-page">
   <div class="christmas-backdrop" aria-hidden="true">
@@ -120,11 +120,41 @@
     </nav>
 
     <main class="lyricview" id="lyric-view" aria-live="polite">
-      <p class="song-number" id="song-number" hidden><span>Song</span><strong></strong></p>
-      <h1 id="song-title">Loading lyrics…</h1>
-      <div class="lyric-separator" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#christmas-star"></use></svg></div>
-      <div class="lyrics-content" id="lyrics-content"></div>
-      <p class="lyrics-message" id="lyrics-message">Please wait.</p>
+      <div class="lyric-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><use href="#christmas-snowflake"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#christmas-bell"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#christmas-tree"/></svg>
+      </div>
+      <svg class="lyric-decor" viewBox="0 0 144 80" aria-hidden="true" focusable="false">
+        <g transform="translate(23 0)">
+          <g class="chime">
+            <path d="M0 0V32" stroke="currentColor"/>
+            <circle cy="14" r="2" fill="currentColor"/>
+            <use href="#christmas-ornament" x="-16" y="28" width="32" height="32"/>
+          </g>
+        </g>
+        <g transform="translate(68 0)">
+          <g class="chime">
+            <path d="M0 0V42" stroke="currentColor"/>
+            <use href="#christmas-star" x="-7" y="12" width="14" height="14"/>
+            <use href="#christmas-bell" x="-20" y="36" width="40" height="40"/>
+          </g>
+        </g>
+        <g transform="translate(111 0)">
+          <g class="chime">
+            <path d="M0 0V21" stroke="currentColor"/>
+            <circle cy="9" r="2" fill="currentColor"/>
+            <use href="#christmas-snowflake" x="-14" y="18" width="28" height="28"/>
+          </g>
+        </g>
+      </svg>
+      <div class="song-page">
+        <p class="song-number" id="song-number" hidden><span>Song</span><strong></strong></p>
+        <h1 id="song-title">Loading lyrics…</h1>
+        <div class="lyric-separator" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#christmas-star"></use></svg></div>
+        <div class="lyrics-content" id="lyrics-content"></div>
+        <p class="lyrics-message" id="lyrics-message">Please wait.</p>
+      </div>
     </main>
 
     <section id="youtube-reference" aria-label="Song reference" hidden>
@@ -153,6 +183,23 @@
       <p class="lyrics-error">JavaScript is required to load the selected lyrics.</p>
     </noscript>
 
+    <main class="index-book missing-book" aria-labelledby="missing-title">
+      <span class="brand-season" aria-hidden="true">2026</span>
+      <div class="missing-code" aria-hidden="true">4<svg viewBox="0 0 100 130" focusable="false">
+        <path d="M50 0v23" stroke="#c39746" stroke-width="2"/>
+        <path d="M39 35V23h22v12" fill="#d5aa57"/>
+        <circle cx="50" cy="77" r="44" fill="#196453" stroke="#e4bd74" stroke-width="3"/>
+        <circle cx="50" cy="77" r="37" fill="none" stroke="#ffdf9d" stroke-dasharray="2 5"/>
+        <use href="#christmas-snowflake" x="18" y="45" width="64" height="64" color="#fff3cf"/>
+      </svg>4</div>
+      <h1 id="missing-title"><span class="sr-only">404 — </span>Song not found</h1>
+      <p>This song link may be out of date. Find your carol in the songbook.</p>
+      <nav aria-label="Open the songbook">
+        <a class="arima-Malayalam" lang="ml" href="index.html?lang=ml">മലയാളം</a>
+        <a href="index.html?lang=en">Manglish</a>
+      </nav>
+    </main>
+
   </div>
   <footer class="site-footer">
     <div class="footer-separator" aria-hidden="true">
@@ -163,7 +210,7 @@
     <p class="footer-version">v 4.0.0</p>
   </footer>
   <script src="scripts/song-data.js" defer></script>
-  <script src="scripts/lyrics.js?v=11" defer></script>
+  <script src="scripts/lyrics.js?v=13" defer></script>
   <script src="scripts/christmas.js?v=5" defer></script>
 </body>
 </html>

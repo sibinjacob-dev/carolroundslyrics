@@ -43,6 +43,7 @@ const dataScript = await readFile(new URL('./song-data.js', import.meta.url), 'u
 const lyricScript = await readFile(new URL('./lyrics.js', import.meta.url), 'utf8');
 const appScript = await readFile(new URL('./app.js', import.meta.url), 'utf8');
 const preferences = new Map();
+const session = new Map();
 
 function render(search, prepareSongs) {
   const elements = {
@@ -79,6 +80,11 @@ function render(search, prepareSongs) {
   elements['#lyric-view'].getBoundingClientRect = () => ({ bottom: 805 - scrollTop });
   globalThis.window = {
     location: { search },
+    sessionStorage: {
+      getItem: key => session.get(key) ?? null,
+      setItem: (key, value) => session.set(key, value),
+      removeItem: key => session.delete(key)
+    },
     innerHeight: 800,
     addEventListener: () => {},
     setTimeout: () => 1,
@@ -123,6 +129,14 @@ function render(search, prepareSongs) {
 }
 
 for (const language of ['ml', 'en']) {
+  const first = render(`?lang=${language}&song=kannumkannum`);
+  first.elements['#next-song'].listeners.click({});
+  const second = render(`?lang=${language}&song=chandranumtharangalum`);
+  assert.match(second.elements['#lyric-view'].className, /turn-next/);
+  second.elements['#previous-song'].listeners.click({});
+  const back = render(`?lang=${language}&song=kannumkannum`);
+  assert.match(back.elements['#lyric-view'].className, /turn-previous/);
+  assert.equal(session.size, 0);
   const { elements } = render(`?lang=${language}&song=gabriyelinte`);
   assert.match(elements['#previous-song'].href, /song=marthya-kula-paapam$/);
   assert.match(elements['#next-song'].href, /song=daivam-pirakkunnu$/);
@@ -188,5 +202,11 @@ assert.equal(preferences.get('lyrics-font-scale'), 1);
 assert.equal(malayalam.elements['#song-language-en'].href, 'lyrics.html?lang=en&song=aadi-aadi-paduvaan');
 assert.equal(malayalam.elements['#song-language-ml'].attributes['aria-current'], 'page');
 assert.match(malayalam.elements['#previous-song'].href, /lyrics\.html\?lang=ml&song=/);
+
+for (const search of ['', '?lang=en&song=unknown', '?lang=ml&song=unknown']) {
+  const missing = render(search);
+  assert.match(missing.document.body.className, /missing-page/);
+  assert.match(missing.document.title, /404/);
+}
 
 console.log('Verified bilingual lyrics, song navigation, saved reading preferences, and auto-scroll.');

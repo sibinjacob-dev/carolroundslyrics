@@ -24,11 +24,41 @@
     </nav>
 
     <main class="lyricview" id="lyric-view" aria-live="polite">
-      <p class="song-number" id="song-number" hidden><span>Song</span><strong></strong></p>
-      <h1 id="song-title">Loading lyrics…</h1>
-      <div class="lyric-separator" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#christmas-star"></use></svg></div>
-      <div class="lyrics-content" id="lyrics-content"></div>
-      <p class="lyrics-message" id="lyrics-message">Please wait.</p>
+      <div class="lyric-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><use href="#christmas-snowflake"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#christmas-bell"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#christmas-tree"/></svg>
+      </div>
+      <svg class="lyric-decor" viewBox="0 0 144 80" aria-hidden="true" focusable="false">
+        <g transform="translate(23 0)">
+          <g class="chime">
+            <path d="M0 0V32" stroke="currentColor"/>
+            <circle cy="14" r="2" fill="currentColor"/>
+            <use href="#christmas-ornament" x="-16" y="28" width="32" height="32"/>
+          </g>
+        </g>
+        <g transform="translate(68 0)">
+          <g class="chime">
+            <path d="M0 0V42" stroke="currentColor"/>
+            <use href="#christmas-star" x="-7" y="12" width="14" height="14"/>
+            <use href="#christmas-bell" x="-20" y="36" width="40" height="40"/>
+          </g>
+        </g>
+        <g transform="translate(111 0)">
+          <g class="chime">
+            <path d="M0 0V21" stroke="currentColor"/>
+            <circle cy="9" r="2" fill="currentColor"/>
+            <use href="#christmas-snowflake" x="-14" y="18" width="28" height="28"/>
+          </g>
+        </g>
+      </svg>
+      <div class="song-page">
+        <p class="song-number" id="song-number" hidden><span>Song</span><strong></strong></p>
+        <h1 id="song-title">Loading lyrics…</h1>
+        <div class="lyric-separator" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#christmas-star"></use></svg></div>
+        <div class="lyrics-content" id="lyrics-content"></div>
+        <p class="lyrics-message" id="lyrics-message">Please wait.</p>
+      </div>
     </main>
 
     <section id="youtube-reference" aria-label="Song reference" hidden>

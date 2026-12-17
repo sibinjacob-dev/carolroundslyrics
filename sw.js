@@ -1,7 +1,8 @@
-const CACHE_NAME = 'carol-lyrics-shell-v55';
+const CACHE_NAME = 'carol-lyrics-shell-v74';
 const APP_SHELL = [
-  './', './index.html', './lyrics.html', './styles/mainpage.css?v=5.2.15',
-  './scripts/index.js?v=3', './scripts/lyrics.js?v=11', './scripts/song-data.js', './scripts/app.js?v=3',
+  './', './index.html', './lyrics.html', './styles/mainpage.css?v=5.2.33',
+  './img/carol-rounds-animation.webp',
+  './scripts/index.js?v=3', './scripts/lyrics.js?v=13', './scripts/song-data.js', './scripts/app.js?v=3',
   './scripts/christmas.js?v=5', './app.webmanifest',
   './img/carol-rounds-icon-180.png', './img/carol-rounds-icon-192.png', './img/carol-rounds-icon-512.png'
 ];

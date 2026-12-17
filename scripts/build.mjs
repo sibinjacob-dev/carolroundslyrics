@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const checkOnly = process.argv.includes('--check');
-const siteUrl = 'https://sibin-jacob.github.io/carolroundslyrics/';
+const siteUrl = 'https://sibinjacob-dev.github.io/carolroundslyrics/';
 const socialImage = new URL('img/carol-rounds-preview.png?v=3', siteUrl).href;
 
 const readProjectFile = (relativePath) => readFile(path.join(projectRoot, relativePath), 'utf8');

@@ -129,7 +129,7 @@ window.CAROL_SONG_DATA = {
         "order": 24,
         "lines": [
           "Daivam pirakkunnu.. manushyanaayi Bethlahemil",
-          "Manjupeyyunna malarmadakkil.. Halleluya.. Halleluya",
+          "Manjupeyyunna malamadakkil.. Halleluya.. Halleluya",
           "Mannilum vinnilum mandahaasam peyyum madhuramanoharagaanam..",
           "Halleluya.. Halleluya... (Daivam pirakkunnu..)",
           "",
@@ -1054,7 +1054,7 @@ window.CAROL_SONG_DATA = {
         "order": 24,
         "lines": [
           "ദൈവം പിറക്കുന്നു.. മനുഷ്യനായി ബത്ലഹേമിൽ",
-          "മഞ്ഞുപെയ്യുന്ന മലർമടക്കിൽ.. ഹല്ലേലുയാ.. ഹല്ലേലുയാ",
+          "മഞ്ഞുപെയ്യുന്ന മലമടക്കിൽ.. ഹല്ലേലുയാ.. ഹല്ലേലുയാ",
           "മണ്ണിലും വിണ്ണിലും മന്ദഹാസം പെയ്യും മധുരമനോഹരഗാനം..",
           "ഹല്ലേലുയാ.. ഹല്ലേലുയാ... (ദൈവം പിറക്കുന്നു..)",
           "",

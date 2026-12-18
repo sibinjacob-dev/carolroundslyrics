@@ -6,7 +6,7 @@ This is a data-driven static lyrics website. Every song opens through the same
 ## Add a YouTube reference
 
 Set `youtubeId` on the song in `SongsEnglish/songs.json` to the 11-character
-video ID after `watch?v=` or `youtu.be/`, then run `npm run build`.
+video ID after `watch?v=` or `youtu.be/`.
 Both languages use the same video for matching slugs. The button appears
 below the lyrics only when a video ID is set.
 
@@ -14,7 +14,10 @@ below the lyrics only when a video ID is set.
 
 1. Open `SongsEnglish/songs.json` or `SongsMalayalam/songs.json`.
 2. Change its `title` or the strings in its `lines` array.
-3. Run `npm run build`.
+3. Commit and push the JSON change to `v4`. GitHub Actions builds and tests
+   the site before publishing to GitHub Pages. No generated files need to be committed.
+
+The repository's Pages source must be set to **GitHub Actions**.
 
 Each string in `lines` is one lyric line. Use an empty string (`""`) between
 verses. No HTML is needed in the song data.
@@ -38,10 +41,10 @@ and highlights malformed song entries while you type.
 - `templates/footer.html` contains the shared footer.
 - `styles/mainpage.css` contains the shared visual styling.
 
-Run `npm run build` after any template or song change. It generates one compact
+For local previews, run `npm run build` after any template or song change. It generates one compact
 browser data script, but never generates per-song HTML files. This lets the site
 work when opened directly from the filesystem as well as from a web server.
-Run `npm run check` to validate the data and confirm that all three shared
+Run `npm run check` to validate the data and confirm that all shared
 output files are current.
 
 The build uses Node.js only and has no package dependencies. The old

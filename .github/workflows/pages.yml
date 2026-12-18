@@ -1,0 +1,48 @@
+name: Build and deploy lyrics
+
+on:
+  push:
+    branches: [v4]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - run: npm run check
+      - name: Stage public files
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/v4'
+        run: |
+          mkdir -p _site/scripts
+          cp -R *.html app.webmanifest sw.js Advanced img styles _site/
+          cp scripts/*.js _site/scripts/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/v4'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/v4'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

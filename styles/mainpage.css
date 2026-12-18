@@ -223,15 +223,24 @@ a {
 .song-extras h2 {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin: 1.5rem 2px .5rem;
+    justify-content: center;
+    gap: clamp(5px, 2vw, 16px);
+    margin: 1.6rem 0 .85rem;
     color: var(--song-title);
-    font: bold 1.25rem Georgia, serif;
+    font: bold italic clamp(1.05rem, 4.8vw, 1.45rem)/1.2 Georgia, serif;
+    text-align: center;
 }
+
+/* Mirror a single evergreen sprig, berries and a Christmas star. */
 .song-extras h2::before, .song-extras h2::after {
     content: "";
-    flex: 1;
-    border-top: 1px solid #cb9c52;
+    flex: 1 1 0;
+    max-width: 142px;
+    height: 34px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 142 34'%3E%3Cpath fill='%23c19343' d='M0 18Q68 15 112 20Q72 17 0 18M130 2L132 14L141 17L132 19L130 32L128 19L119 17L128 14Z'/%3E%3Cpath fill='%233b6656' d='M108 19Q94 18 89 4Q102 7 108 19M98 18Q82 16 72 7Q89 7 98 18M84 17Q68 16 57 10Q72 9 84 17M105 19Q94 31 79 30Q92 19 105 19M86 18Q72 26 59 24Q71 18 86 18'/%3E%3Cg fill='%23a22e40' stroke='%23fff' stroke-width='.8'%3E%3Ccircle cx='110' cy='14' r='4'/%3E%3Ccircle cx='106' cy='21' r='4'/%3E%3Ccircle cx='114' cy='21' r='4'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.song-extras h2::after {
+    transform: scaleX(-1);
 }
 
 .song-extras:not(:has(li:not([hidden]))) {

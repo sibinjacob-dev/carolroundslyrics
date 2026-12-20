@@ -1,3 +1,10 @@
+@font-face {
+    font-family: "Noto Sans Malayalam";
+    src: url("fonts/noto-sans-malayalam-malayalam-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 :root {
     --page-background: #fffcfc;
     --surface: #ffffff;
@@ -35,6 +42,186 @@ body {
 a {
     color: var(--primary);
 }
+
+.verse-nav {
+    margin: 1.6rem 4px 0 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 3px 0 var(--border);
+    overflow: hidden;
+}
+.verse-nav .verses-link {
+    grid-template-columns: 2.5rem 1fr 1rem;
+    padding: .75rem 1rem;
+    gap: .85rem;
+    border: 0;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 1.08rem;
+}
+.verses-link [lang="ml"], .verse-header h1, .verse-card, .verse-reader {
+    font-family: "Noto Sans Malayalam", "Poppins", system-ui, sans-serif;
+}
+.verses-link svg, .verse-header a svg {
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.verses-link svg {
+    width: 100%;
+    height: 2.5rem;
+    padding: 6px;
+    border-radius: 50%;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+}
+.verse-header h1 svg {
+    width: 1em;
+    height: 1em;
+    margin-right: .35em;
+    vertical-align: middle;
+    transform-origin: top center;
+}
+.verse-header {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-block: .75rem;
+    border-bottom: 1px solid var(--border);
+}
+.verse-header a, .verse-header button {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--primary-dark);
+}
+.verse-header h1 {
+    margin: 0;
+    color: var(--primary-dark);
+    text-align: center;
+    font-size: clamp(1.35rem, 5vw, 1.8rem);
+}
+.verse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: .9rem;
+}
+.verse-card, .verse-reader {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    background: var(--surface);
+    box-shadow: 0 3px 9px #500c2009;
+    text-align: left;
+    padding: 1.1rem;
+    overflow-wrap: anywhere;
+    font-size: 1.04rem;
+    font-weight: 450;
+    line-height: 1.85;
+}
+.verse-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: .85rem .65rem;
+    cursor: zoom-in;
+    transition: transform .2s, border-color .2s;
+}
+.verse-card small {
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.5rem;
+    border-radius: 4px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font: 600 .8rem "Poppins", sans-serif;
+}
+.verse-card strong { font-size: .95rem; }
+.verse-card::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.verse-card span {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: start;
+    padding-top: .8rem;
+    border-top: 1px solid var(--border);
+}
+.verses strong { color: var(--primary-dark); }
+.verse-card:is(:hover, :focus-visible) { border-color: var(--accent); }
+.verse-reader blockquote::before {
+    content: "✦";
+    display: block;
+    color: var(--accent);
+    font: 1.4rem/2 serif;
+}
+html:has(.verse-reader[open]) { overflow: hidden; }
+.verse-reader {
+    width: min(92vw, 52rem);
+    max-height: 90dvh;
+    padding: 1rem clamp(1rem, 5vw, 4rem) 3rem;
+    text-align: center;
+    overscroll-behavior: contain;
+}
+.verse-reader::backdrop { background: #210914b8; backdrop-filter: blur(5px); }
+.verse-reader form { position: sticky; top: 0; text-align: right; }
+.verse-reader button {
+    background: var(--primary-soft);
+    border: 1px solid var(--border);
+    color: var(--primary-dark);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+.verse-reader blockquote {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.35rem, 3.5vw, 2rem);
+    line-height: 1.85;
+    text-wrap: balance;
+}
+.verse-reader strong { font-size: 1.15rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .verses-link svg path:last-child {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: verse-twinkle 2s ease-in-out infinite alternate;
+    }
+    .verse-header .chime { animation: verse-bell 3.5s ease-in-out infinite; }
+    .verse-card.entering { animation: verse-arrive .48s ease-out backwards; }
+    .verse-card.entering:nth-child(even) { animation-delay: .09s; }
+    .verse-card:hover { transform: translateY(-3px); }
+    .verse-reader[open]::backdrop { animation: verse-dim .25s ease-out; }
+}
+@keyframes verse-twinkle {
+    from { opacity: .5; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+@keyframes verse-bell {
+    0%, 45%, 100% { transform: rotate(0); }
+    10%, 30% { transform: rotate(16deg); }
+    20%, 40% { transform: rotate(-12deg); }
+}
+@keyframes verse-arrive {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes verse-dim { from { opacity: 0; } }
 
 .christmas-backdrop {
     position: fixed;
@@ -247,7 +434,7 @@ a {
     display: none;
 }
 
-.songlistMalayalam li a {
+:is(.songlistMalayalam li a, .verses-link) {
     display: grid;
     grid-template-columns: 1.65rem minmax(0, 1fr) .55rem;
     gap: 10px;
@@ -273,7 +460,7 @@ a {
     font-variant-numeric: tabular-nums;
 }
 
-.songlistMalayalam li a::after {
+:is(.songlistMalayalam li a, .verses-link)::after {
     content: "";
     justify-self: center;
     width: 6px;
@@ -283,13 +470,13 @@ a {
     transform: rotate(45deg);
 }
 
-.songlistMalayalam li a:hover,
-.songlistMalayalam li a:focus-visible {
+:is(.songlistMalayalam li a, .verses-link):hover,
+:is(.songlistMalayalam li a, .verses-link):focus-visible {
     background: var(--primary-soft);
 }
 
 .langHead .nav-link:focus-visible,
-.songlistMalayalam li a:focus-visible {
+:is(.songlistMalayalam li a, .verses-link):focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: -2px;
 }
@@ -852,7 +1039,7 @@ a {
         border-left-width: 1px;
     }
     .index-book { margin-top: 5px; padding-inline: 8px 6px; }
-    .songlistMalayalam li a { gap: 6px; padding-inline: 1px 3px; }
+    :is(.songlistMalayalam li a, .verses-link) { gap: 6px; padding-inline: 1px 3px; }
     .song-page { padding-inline: 12px 9px; }
 
     .song-nav {

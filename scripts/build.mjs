@@ -174,6 +174,35 @@ generatedFiles.push({
   })
 });
 
+const verses = JSON.parse(await readProjectFile('verses.json'));
+if (!Array.isArray(verses) || !verses.length) {
+  throw new Error('verses.json must contain a non-empty array of verses.');
+}
+const verseCards = verses.map((verse, index) => {
+  for (const field of ['reference', 'text']) {
+    if (typeof verse?.[field] !== 'string' || !verse[field].trim()) {
+      throw new Error(`verses.json entry ${index + 1} needs a non-empty "${field}" string.`);
+    }
+  }
+  return `        <button class="verse-card" aria-haspopup="dialog">
+          <small>${String(index + 1).padStart(2, '0')}</small>
+          <strong>${escapeHtml(verse.reference)}</strong>
+          <span>${escapeHtml(verse.text)}</span>
+        </button>`;
+}).join('\n');
+const versesTemplate = await readProjectFile('templates/verses.html');
+generatedFiles.push({
+  outputPath: 'vachanangal.html',
+  content: page(render(versesTemplate, { verseCards }), {
+    htmlLang: 'ml',
+    description: `ക്രിസ്മസ് സന്ദേശം പങ്കുവെക്കുന്ന ${verses.length} ബൈബിൾ വചനങ്ങൾ.`,
+    pageTitle: 'വചനങ്ങൾ · Christmas Carol Rounds',
+    root: '',
+    bodyClass: 'verses-page',
+    pageScripts: '  <script src="scripts/verses.js" defer></script>'
+  })
+});
+
 let staleCount = 0;
 for (const generated of generatedFiles) {
   const outputFile = path.join(projectRoot, generated.outputPath);

@@ -1,0 +1,15 @@
+    <main class="index-book verses">
+      <header class="verse-header">
+        <a href="index.html" aria-label="ഗാനങ്ങൾ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+        <h1><svg class="chime" aria-hidden="true" viewBox="0 0 24 24"><use href="#christmas-bell"></use></svg>വചനങ്ങൾ</h1>
+        <button class="theme-toggle icon-control" type="button" data-theme-toggle aria-label="രാത്രി മോഡ്" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-night"></use></svg></button>
+      </header>
+      <div class="verse-grid">
+{{verseCards}}
+      </div>
+      <dialog class="verse-reader" aria-labelledby="verse-reference">
+        <form method="dialog"><button aria-label="അടയ്ക്കുക" autofocus>×</button></form>
+        <blockquote></blockquote>
+        <strong id="verse-reference"></strong>
+      </dialog>
+    </main>

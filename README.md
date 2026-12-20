@@ -33,15 +33,26 @@ Leave out `listLabel` and `order` when a song should remain unlisted.
 The included `song-language.schema.json` gives compatible editors field hints
 and highlights malformed song entries while you type.
 
+## Update Vachanangal
+
+Edit [verses.json](verses.json). Each item has two required plain-text fields,
+`reference` and `text`. Copy an item to add a verse or move items to reorder them.
+The build numbers the cards in file order and updates the verse count automatically.
+
+Run `npm run build` and `npm run check` locally. For future content updates,
+push just the JSON change to `v4`. GitHub Actions builds the verses into
+`vachanangal.html`, so offline reading needs no separate JSON request.
+
 ## Change the design
 
 - `templates/base.html` contains the shared document shell and asset links.
 - `templates/song.html` contains the one shared lyric-page layout.
 - `templates/index.html` contains the song-list layout.
+- `templates/verses.html` contains the verse grid and reading dialog.
 - `templates/footer.html` contains the shared footer.
 - `styles/mainpage.css` contains the shared visual styling.
 
-For local previews, run `npm run build` after any template or song change. It generates one compact
+For local previews, run `npm run build` after any template or data change. It generates one compact
 browser data script, but never generates per-song HTML files. This lets the site
 work when opened directly from the filesystem as well as from a web server.
 Run `npm run check` to validate the data and confirm that all shared

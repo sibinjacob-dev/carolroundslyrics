@@ -1,5 +1,7 @@
 const CACHE_NAME = 'carol-lyrics-shell-local';
 const APP_SHELL = [
+  './vachanangal.html', './scripts/verses.js',
+  './styles/fonts/noto-sans-malayalam-malayalam-wght-normal.woff2',
   './', './index.html', './lyrics.html', './styles/mainpage.css?v=5.2.37',
   './img/carol-rounds-animation.webp',
   './scripts/index.js?v=3', './scripts/lyrics.js?v=14', './scripts/song-data.js', './scripts/app.js?v=3',

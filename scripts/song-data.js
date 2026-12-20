@@ -646,7 +646,7 @@ window.CAROL_SONG_DATA = {
       {
         "slug": "marthya-kula-paapam",
         "title": "Marthya kula paapam theerppaan innihathil",
-        "listLabel": "Marthya kula paapam theerppaan innihathil",
+        "listLabel": "Marthya kula paapam theerppaan (Paar paar)",
         "order": 23,
         "lines": [
           "Marthya kula paapam theerppaan innihathil (2)",
@@ -836,6 +836,39 @@ window.CAROL_SONG_DATA = {
           "Aakaasha sainyam paadunnu, aathmeeya naathane vaazhthunnu",
           "",
           "Kizhakku ninnethiya raajaakkal ......"
+        ],
+        "extra": true
+      },
+      {
+        "slug": "karakaana-irulala-mele",
+        "title": "Karakaana Irulala Mele",
+        "listLabel": "Karakaana Irulala Mele",
+        "order": 29,
+        "lines": [
+          "Karakaana irulala mele thaaram",
+          "Poovaaniluyarnne...",
+          "",
+          "Thirujanmam jaatham pooke aaghosham",
+          "Athirukavinje ithaa paaril",
+          "Aadaam paadi vaa...",
+          "",
+          "(Theyyam thaaraa...)",
+          "",
+          "Naathaa ninne vaazhthidunnori",
+          "Doothar theertha sallaapam innaa",
+          "Mannil peythirangumee nammil",
+          "Theertha saubhaagyam",
+          "",
+          "Maalokhar vaazhthum sudinam",
+          "Raajaavin mannil jananam",
+          "",
+          "Naraloka shaapam theerppaan thirujanmam",
+          "Aagamithinne... ithaa mannil vaazhum",
+          "Kaalame...",
+          "",
+          "(Theyyam thaaraa theyyam thaaraa)",
+          "",
+          "(Karakaana irulala mele...)"
         ],
         "extra": true
       },
@@ -1570,7 +1603,7 @@ window.CAROL_SONG_DATA = {
       {
         "slug": "marthya-kula-paapam",
         "title": "മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ",
-        "listLabel": "മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ",
+        "listLabel": "മർത്യ കുല പാപം തീർപ്പാൻ (പാർ പാർ) ",
         "order": 23,
         "lines": [
           "മർത്യ കുല പാപം തീർപ്പാൻ ഇന്നിഹത്തിൽ (2)",
@@ -1758,6 +1791,39 @@ window.CAROL_SONG_DATA = {
           "ആകാശ സൈന്യം പാടുന്നു , ആത്മീയ നാഥനെ വാഴ്ത്തുന്നു",
           "",
           "കിഴക്കു നിന്നെത്തിയ രാജാക്കൾ ......"
+        ],
+        "extra": true
+      },
+      {
+        "slug": "karakaana-irulala-mele",
+        "title": "കരകാണാ ഇരുളല മേലെ",
+        "listLabel": "കരകാണാ ഇരുളല മേലെ",
+        "order": 29,
+        "lines": [
+          "കരകാണാ ഇരുളല മേലെ താരം",
+          "പൂവാനിലുയർന്നേ...",
+          "",
+          "തിരുജന്മം ജാതം പൂകെ ആഘോഷം",
+          "അതിരുകവിഞ്ഞേ ഇതാ പാരിൽ",
+          "ആടാം പാടി വാ...",
+          "",
+          "(തെയ്യം താരാ...)",
+          "",
+          "നാഥാ നിന്നെ വാഴ്ത്തിടുന്നോരി",
+          "ദൂതർ തീർത്ത സല്ലാപം ഇന്നാ",
+          "മണ്ണിൽ പെയ്തിറങ്ങുമീ നമ്മിൽ",
+          "തീർത്ത സൗഭാഗ്യം",
+          "",
+          "മാലോഖർ വാഴ്ത്തും സുദിനം",
+          "രാജാവിൻ മന്നിൽ ജനനം",
+          "",
+          "നരലോക ശാപം തീർപ്പാൻ തിരുജന്മം",
+          "ആഗമിതിന്നേ... ഇതാ മന്നിൽ വാഴും",
+          "കാലമേ...",
+          "",
+          "(തെയ്യം താരാ തെയ്യം താരാ)",
+          "",
+          "(കരകാണാ ഇരുളല മേലെ...)"
         ],
         "extra": true
       },

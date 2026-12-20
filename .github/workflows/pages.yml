@@ -25,6 +25,10 @@ jobs:
           mkdir -p _site/scripts
           cp -R *.html app.webmanifest sw.js Advanced img styles _site/
           cp scripts/*.js _site/scripts/
+          # Refresh the offline song list on every deployment, including reruns.
+          cache_name="carol-lyrics-shell-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          sed -i "s/carol-lyrics-shell-local/$cache_name/" _site/sw.js
+          grep -Fq "const CACHE_NAME = '$cache_name';" _site/sw.js
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/v4'
         with:

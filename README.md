@@ -57,5 +57,6 @@ Use `npm start` to preview the site at `http://127.0.0.1:4173`.
 After the first successful visit, the browser stores the pages, styles, code,
 and lyric data for offline use. Songs then open without a network request. The
 lyric data refreshes quietly in the background when a connection is available,
-so a changed song appears on the next page load. Increment `CACHE_NAME` in
-`sw.js` when changing the application shell itself.
+so a changed song appears on the next page load. The Pages workflow replaces
+`carol-lyrics-shell-local` in the staged `sw.js` with a unique cache name for
+each run and attempt. No manual cache version bump is needed for Pages.
